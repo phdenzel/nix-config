@@ -72,6 +72,7 @@ in {
       ./_configs/gpg/gpg.nix
       ./_configs/gpg/agent.nix
       ../_common/syncthing/spec.nix
+      ../_common/tailscale
     ];
     programs.gpg.settings.default-key = lib.mkDefault "629FC7317EFB4935";
     services.syncthing = {
