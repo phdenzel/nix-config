@@ -16,6 +16,7 @@ in {
   };
 
   sops-host.keys = ["homepage-dashboard/env"];
+  sops.secrets."homepage-dashboard/env".restartUnits = ["homepage-dashboard.service"];
 
   services.homepage-dashboard = {
     enable = true;
@@ -139,23 +140,12 @@ in {
               description = "Headscale VPN admin";
               href = "${mkProxyUrl "headplane"}/admin/";
               siteMonitor = "${mkProxyUrl "headplane"}/admin/";
-              widgets = map (endpoint: {
-                type = "customapi";
-                url = "https://headscale.denzels.ch/api/v1/${endpoint.path}";
-                headers = {
-                  Authorization = "Bearer {{HOMEPAGE_VAR_HEADSCALE_TOKEN}}";
-                };
-                mappings = [
-                  {
-                    field = endpoint.field;
-                    label = endpoint.label;
-                    format = "size";
-                  }
-                ];
-              }) [
-                { path = "node"; field = "nodes"; label = "Machines"; }
-                { path = "user"; field = "users"; label = "Users"; }
-              ];
+              widget = {
+                type = "headscale";
+                url = "https://headscale.denzels.ch";
+                nodeId = "2";
+                key = "{{HOMEPAGE_VAR_HEADSCALE_TOKEN}}";
+              };
             };
           }
           {
