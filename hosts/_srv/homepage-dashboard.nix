@@ -134,6 +134,31 @@ in {
             };
           }
           {
+            Headplane = {
+              icon = "headplane.png";
+              description = "Headscale VPN admin";
+              href = "${mkProxyUrl "headplane"}/admin/";
+              siteMonitor = "${mkProxyUrl "headplane"}/admin/";
+              widgets = map (endpoint: {
+                type = "customapi";
+                url = "https://headscale.denzels.ch/api/v1/${endpoint.path}";
+                headers = {
+                  Authorization = "Bearer {{HOMEPAGE_VAR_HEADSCALE_TOKEN}}";
+                };
+                mappings = [
+                  {
+                    field = endpoint.field;
+                    label = endpoint.label;
+                    format = "size";
+                  }
+                ];
+              }) [
+                { path = "node"; field = "nodes"; label = "Machines"; }
+                { path = "user"; field = "users"; label = "Users"; }
+              ];
+            };
+          }
+          {
             Syncthing = {
               icon = "syncthing.png";
               description = "Device synchronization service";
@@ -191,15 +216,16 @@ in {
             };
           }
           {
-            Forgejo = {
-              icon = "forgejo.png";
-              description = "Git forge";
-              href = mkProxyUrl "forgejo";
-              siteMonitor = mkProxyUrl "forgejo";
+            Immich = {
+              icon = "immich.png";
+              description = "Photo & video library";
+              href = mkProxyUrl "immich";
+              siteMonitor = mkProxyUrl "immich";
               widget = {
-                type = "gitea";
-                url = mkProxyUrl "forgejo";
-                key = "{{HOMEPAGE_VAR_FORGEJO_TOKEN}}";
+                version = 2;
+                type = "immich";
+                url = mkProxyUrl "immich";
+                key = "{{HOMEPAGE_VAR_IMMICH_TOKEN}}";
               };
             };
           }
@@ -237,16 +263,15 @@ in {
             };
           }
           {
-            Immich = {
-              icon = "immich.png";
-              description = "Photo & video library";
-              href = mkProxyUrl "immich";
-              siteMonitor = mkProxyUrl "immich";
+            Forgejo = {
+              icon = "forgejo.png";
+              description = "Git forge";
+              href = mkProxyUrl "forgejo";
+              siteMonitor = mkProxyUrl "forgejo";
               widget = {
-                version = 2;
-                type = "immich";
-                url = mkProxyUrl "immich";
-                key = "{{HOMEPAGE_VAR_IMMICH_TOKEN}}";
+                type = "gitea";
+                url = mkProxyUrl "forgejo";
+                key = "{{HOMEPAGE_VAR_FORGEJO_TOKEN}}";
               };
             };
           }
