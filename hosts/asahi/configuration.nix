@@ -21,6 +21,7 @@ in {
     ../_common/comm.nix # communication apps
     ../_common/dev-utils.nix # dev tool collection
     ../_common/openssh.nix # openSSH configs
+    ../_common/tailscale-darwin.nix # VPN for home (headscale)
     ../_common/jupyterlab-darwin.nix # jupyterlab env + launchd daemon
     ../_common/ollama-darwin.nix # local LLM server + open-webui launchd daemons
     ../_common/texlive.nix # full TeXLive package
