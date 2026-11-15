@@ -1,39 +1,42 @@
 {
-  config,
   lib,
   pkgs,
   ...
 }: let
-  tailscale = lib.getExe' config.services.tailscale.package "tailscale";
-  flags = ["--accept-routes"];
-  authKeyFile = config.sops.secrets."tailscale/authkey".path;
-  autoconnect = pkgs.writeShellScript "tailscale-autoconnect" ''
+  controlUrl = "https://headscale.denzels.ch";
+  tailscale = "/Applications/Tailscale.app/Contents/MacOS/Tailscale";
+  upFlags = ["--login-server=${controlUrl}" "--accept-routes"];
+  waitForApp = ''
     for _ in $(seq 60); do
-      [ -s ${authKeyFile} ] \
-        && state=$(${tailscale} status --json --peers=false 2>/dev/null | ${lib.getExe pkgs.jq} -r .BackendState) \
-        && [ -n "$state" ] && [ "$state" != NoState ] \
-        && break
+      ${tailscale} status --json >/dev/null 2>&1 && break
       sleep 1
     done
-    case "$state" in
-      NeedsLogin|NeedsMachineAuth|Stopped)
-        ${tailscale} up --auth-key "$(cat ${authKeyFile})" \
-          ${lib.escapeShellArgs (["--login-server=https://headscale.denzels.ch"] ++ flags)}
+  '';
+  defaultOff = pkgs.writeShellScript "tailscale-default-off" ''
+    ${waitForApp}
+    ${tailscale} down
+  '';
+  vpn-home = pkgs.writeShellScriptBin "vpn-home" ''
+    case "''${1:-status}" in
+      on)
+        open -ga Tailscale
+        ${waitForApp}
+        exec ${tailscale} up ${lib.escapeShellArgs upFlags}
         ;;
-      *)
-        ${tailscale} set ${lib.escapeShellArgs flags}
-        ;;
+      off) exec ${tailscale} down ;;
+      status) exec ${tailscale} status ;;
+      *) echo "usage: vpn-home [on|off|status]" >&2; exit 1 ;;
     esac
   '';
 in {
-  services.tailscale.enable = true;
+  homebrew.casks = ["tailscale-app"];
 
-  launchd.daemons.tailscale-autoconnect.serviceConfig = {
-    ProgramArguments = ["${autoconnect}"];
+  system.defaults.CustomUserPreferences."io.tailscale.ipn.macsys".ControlURL = controlUrl;
+
+  launchd.user.agents.tailscale-default-off.serviceConfig = {
+    ProgramArguments = ["${defaultOff}"];
     RunAtLoad = true;
-    StandardOutPath = "/var/log/tailscale-autoconnect.log";
-    StandardErrorPath = "/var/log/tailscale-autoconnect.log";
   };
 
-  sops-host.keys = ["tailscale/authkey"];
+  environment.systemPackages = [vpn-home];
 }
