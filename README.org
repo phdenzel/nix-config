@@ -3,20 +3,39 @@
 #+DATE: 2025-01-05 Sun
 #+OPTIONS: author:nil title:t date:nil timestamp:nil toc:nil num:nil \n:nil
 
-NixOS flake configuration for all my machines.  These instructions
-assume that ~just~ is installed.  If not, inspect the ~justfile~ and
-run the underlying commands directly.
+Nix flake configuration (NixOS, nix-darwin and home-manager) for all
+my machines.  These instructions assume that ~just~ is installed.  If
+not, inspect the ~justfile~ and run the underlying commands directly.
 
 ** Machines
 
-| Host       | Role                  | Arch          |
-|------------+-----------------------+---------------|
-| ~phinix~   | Workstation           | x86_64-linux  |
-| ~sol~      | AMD AI NUC            | x86_64-linux  |
-| ~fenrix~   | Lenovo laptop         | x86_64-linux  |
-| ~ygdrasil~ | NAS server            | x86_64-linux  |
-| ~idun~     | VM (config dev)       | x86_64-linux  |
-| ~heimdall~ | Raspberry Pi          | aarch64-linux |
+| Host       | Role                                 | Arch           |
+|------------+--------------------------------------+----------------|
+| ~phinix~   | Workstation                          | x86_64-linux   |
+| ~sol~      | AMD AI NUC                           | x86_64-linux   |
+| ~fenrix~   | Lenovo laptop                        | x86_64-linux   |
+| ~asahi~    | macOS laptop (nix-darwin)            | aarch64-darwin |
+| ~ygdrasil~ | NAS and self-hosted services         | x86_64-linux   |
+| ~heimdall~ | Raspberry Pi (DNS, proxy, headscale) | aarch64-linux  |
+| ~idun~     | VM (config dev)                      | x86_64-linux   |
+
+All NixOS hosts except ~heimdall~ include home-manager as a NixOS
+module; ~asahi~ includes it as a nix-darwin module.
+
+
+** Repository layout
+
+| Path                  | Contents                                                 |
+|-----------------------+----------------------------------------------------------|
+| ~hosts/<host>/~       | Per-host system configuration                            |
+| ~hosts/_common/~      | Shared system modules (desktops, dev tools, ollama, ...) |
+| ~hosts/_srv/~         | Server modules (traefik, blocky, headscale, immich, ...) |
+| ~hosts/{iso,rpi}/~    | Installer and SD card image configurations               |
+| ~home/phdenzel/~      | home-manager configuration, one file per host            |
+| ~home/_common/~       | Shared home-manager modules                              |
+| ~modules/~            | Custom NixOS modules (internationalization, colors)      |
+| ~overlays/~           | Nixpkgs overlays                                         |
+| ~pkgs/~               | Custom packages                                          |
 
 
 ** Build images
@@ -123,12 +142,14 @@ This command will:
 **** Register the new host with sops (post-install)
  
 After first boot on the newly installed machine, derive its AGE key
-from the host SSH key and add it to ~.sops.yaml~:
+from the host SSH key and append it to the ~hosts~ list in ~.sops.yaml~:
 #+begin_src bash
   just host-age-key <machine>
 #+end_src
  
-Then re-encrypt all secrets files so the new host can decrypt them:
+Add the new ~*<machine>~ anchor to each ~creation_rules~ entry in
+~.sops.yaml~ (this step is manual), then re-encrypt all secrets files so
+the new host can decrypt them:
 #+begin_src bash
   just update-secrets
 #+end_src
@@ -158,6 +179,46 @@ Rebuild and switch:
 Or equivalently:
 #+begin_src bash
   sudo nixos-rebuild switch --flake .#<machine>
+#+end_src
+
+To check a change before switching:
+#+begin_src bash
+  just rbd <machine>   # dry-build: list what would be built or fetched
+  just rbb <machine>   # build the closure without activating it
+#+end_src
+
+Other maintenance commands:
+#+begin_src bash
+  just gc          # delete all old generations and collect garbage
+  just gcn <days>  # delete generations older than <days>
+  just rep         # verify and repair the nix store
+#+end_src
+
+
+** macOS (nix-darwin)
+
+~asahi~ is managed with [[https://github.com/nix-darwin/nix-darwin][nix-darwin]].  With Nix installed, bootstrap
+the first activation with:
+#+begin_src bash
+  sudo nix run nix-darwin -- switch --flake .#asahi
+#+end_src
+
+Afterwards, rebuild with:
+#+begin_src bash
+  just dbs asahi
+#+end_src
+
+Packages not available in nixpkgs are installed through Homebrew
+(~hosts/_common/homebrew.nix~).
+
+
+** Standalone home-manager
+
+The flake also exports standalone home-manager configurations
+(~phdenzel@<machine>~) for the NixOS hosts, e.g. to apply user-level
+changes without a system rebuild:
+#+begin_src bash
+  home-manager switch --flake .#phdenzel@<machine>
 #+end_src
 
 
