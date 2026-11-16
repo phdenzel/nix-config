@@ -181,6 +181,18 @@ Or equivalently:
   sudo nixos-rebuild switch --flake .#<machine>
 #+end_src
 
+To deploy to another host, pass its hostname or IP as a second
+argument.  The system is built locally and activated on the target
+over SSH as root:
+#+begin_src bash
+  just rbs heimdall <target-host>
+#+end_src
+
+The local user's SSH key must be authorized for root on the target.
+Building for ~aarch64-linux~ (e.g. ~heimdall~) needs
+~boot.binfmt.emulatedSystems~ on the build host, as on ~phinix~ and
+~sol~.
+
 To check a change before switching:
 #+begin_src bash
   just rbd <machine>   # dry-build: list what would be built or fetched
