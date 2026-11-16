@@ -94,9 +94,9 @@ rbd MACHINE:
 rbb MACHINE:
     nixos-rebuild build --flake .#{{MACHINE}}
 
-# Rebuild switch shorthand
-rbs MACHINE:
-    sudo nixos-rebuild switch --show-trace --flake .#{{MACHINE}}
+# Rebuild switch shorthand; with TARGET, build locally and deploy to root@TARGET over SSH
+rbs MACHINE TARGET="":
+    {{ if TARGET == "" { "sudo nixos-rebuild switch --show-trace --flake .#" + MACHINE } else { "nixos-rebuild switch --show-trace --flake .#" + MACHINE + " --target-host root@" + TARGET } }}
 # Rebuild switch shorthand for darwin
 dbs MACHINE:
 	sudo darwin-rebuild switch --flake .#{{MACHINE}}
