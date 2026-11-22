@@ -20,6 +20,10 @@ with lib; let
     .mypy_cache
     .pytest_cache
     .python-version
+    **/.git/index
+    **/.git/index.lock
+    **/.git/modules/**/index
+    **/.git/modules/**/index.lock
   '';
   syncs = import ./_folders.nix;
 in {
