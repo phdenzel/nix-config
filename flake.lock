@@ -1067,11 +1067,11 @@
         "ska-sdp-func-python": "ska-sdp-func-python"
       },
       "locked": {
-        "lastModified": 1795248302,
-        "narHash": "sha256-lUKUX0Lg/3rMFGVlenTqaarMscJS2rAYH9f6g4I3nBM=",
+        "lastModified": 1798321922,
+        "narHash": "sha256-VuY+3WymstCE0xv3VVBUsU4kaDCt1/vDmTdwix43cDI=",
         "owner": "phdenzel",
         "repo": "ska-ost-array-config",
-        "rev": "551771630326a437ef4fcff2dbcc02cbbde52275",
+        "rev": "1d2f73a3c49bad2755ed457beb1f57a664c0bc5a",
         "type": "gitlab"
       },
       "original": {
@@ -1187,11 +1187,11 @@
         "ska-sdp-func": "ska-sdp-func_2"
       },
       "locked": {
-        "lastModified": 1795247773,
-        "narHash": "sha256-6wYhqUuDbma7xnhBL1lV8ap3BgoCjZTEumOPgzfYZe8=",
+        "lastModified": 1798306737,
+        "narHash": "sha256-UdpDjOyo3h1rGdvUYr82bKCcJc2lzib8HPz4WVLIZwM=",
         "ref": "refs/heads/main",
-        "rev": "4992d2bb338e4c30dd706ddd0652812d0653ea82",
-        "revCount": 755,
+        "rev": "53b1c3e89a037f4692d108781762a8e22f660abe",
+        "revCount": 756,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-sdp-func-python.git"
       },
