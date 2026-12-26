@@ -1,10 +1,10 @@
 {pkgs, ...}: {
   environment.systemPackages = with pkgs; [
-    stable.easytag
+    easytag
     exiftool
     flac2all
     stable.handbrake
-    stable.kdePackages.kdenlive
+    kdePackages.kdenlive
     makemkv  # broken links
     mkvtoolnix
   ];

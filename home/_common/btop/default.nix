@@ -13,7 +13,7 @@
     package =
       if pkgs.stdenv.hostPlatform.isDarwin
       then pkgs.btop
-      else pkgs.stable.btop-rocm;
+      else pkgs.btop-rocm;
     settings = {
       color_theme = lib.mkOverride 99 "${config.colorScheme.slug}";
       theme_background = lib.mkOverride 99 true;

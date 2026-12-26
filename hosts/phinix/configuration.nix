@@ -139,7 +139,7 @@ in {
     exfatprogs
     # fancontrol-gui
     gparted
-    stable.jabref
+    jabref
     lact
     libva-utils
     lm_sensors

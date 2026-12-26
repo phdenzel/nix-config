@@ -34,7 +34,7 @@ with lib; {
     hyprpolkitagent
     hyprsunset
     kitty
-    stable.nwg-displays
+    nwg-displays
     nwg-look
     pyprland
     rofi

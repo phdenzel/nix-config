@@ -128,7 +128,7 @@ in {
     exfat
     exfatprogs
     gparted
-    stable.jabref
+    jabref
     lm_sensors
     networkmanagerapplet
     pavucontrol
