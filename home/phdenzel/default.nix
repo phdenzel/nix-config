@@ -36,6 +36,7 @@
       ../_common/ghostty
       ../_common/git
       ../_common/herdr
+      ../_common/hermes-agent
       ../_common/ollama-models
       ../_common/opencode
       ../_common/pi-coding-agent

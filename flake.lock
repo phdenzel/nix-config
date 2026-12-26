@@ -19,10 +19,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1780434539,
-        "narHash": "sha256-VTJC7nvqvOV4pyj1UGiUrMBgufDIUMFEn9mKGFgz8uk=",
+        "lastModified": 1795174091,
+        "narHash": "sha256-C7HX/buJqVrjlH1bQEvsbUbQbJnYrYiHBON0dj6qT/A=",
         "ref": "refs/heads/master",
-        "rev": "fa5ed5f6633640c8e7601abeab57312ad406246a",
+        "rev": "02ed8ffa489dbbabe48ea917ab2740b508d7f4db",
         "shallow": true,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/aocommon.git"
@@ -54,13 +54,18 @@
           "ska-ost-array-config",
           "ska-sdp-func-python",
           "nixpkgs-24-05"
+        ],
+        "schaapcommon": [
+          "ska-ost-array-config",
+          "ska-sdp-func-python",
+          "schaapcommon"
         ]
       },
       "locked": {
-        "lastModified": 1780435173,
-        "narHash": "sha256-04J180EbHNPq5G7vWntOBT72Xrz5lZVN902aXdQFcrE=",
-        "ref": "refs/heads/master",
-        "rev": "ec39a5a26fd559bbb508d4e1d3f5bf6c56e540f2",
+        "lastModified": 1795195015,
+        "narHash": "sha256-aoOBiVcDUO/ZYFfhV4HNkmtonBXoqknkZp9Y9SDqBCg=",
+        "ref": "master",
+        "rev": "da8a2bec3fb237ccabc853b9f9107e815b43e72a",
         "shallow": true,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/aoflagger.git"
@@ -73,14 +78,18 @@
     },
     "base16": {
       "inputs": {
-        "fromYaml": "fromYaml"
+        "fromYaml": "fromYaml",
+        "nixpkgs": [
+          "stylix",
+          "nixpkgs"
+        ]
       },
       "locked": {
-        "lastModified": 1755819240,
-        "narHash": "sha256-qcMhnL7aGAuFuutH4rq9fvAhCpJWVHLcHVZLtPctPlo=",
+        "lastModified": 1792239470,
+        "narHash": "sha256-qIsgj5RJTE4zb3TEvX2hYAOowtt4K7ZXYz/4dQiNXIw=",
         "owner": "SenchoPens",
         "repo": "base16.nix",
-        "rev": "75ed5e5e3fce37df22e49125181fa37899c3ccd6",
+        "rev": "6f25db30fd031b5e4abc4731d538e76c2e268b4e",
         "type": "github"
       },
       "original": {
@@ -165,11 +174,11 @@
     "cudawrappers": {
       "flake": false,
       "locked": {
-        "lastModified": 1777471604,
-        "narHash": "sha256-efg69FXCufYi4NA2AtTsK+6hl+0LHZWhvIgRzSx2e/4=",
+        "lastModified": 1793902007,
+        "narHash": "sha256-gviU0Gqgwj8Uc4n+Ay8efT6Yl4XPUl6gDSWzFeR64LU=",
         "owner": "nlesc-recruit",
         "repo": "cudawrappers",
-        "rev": "f7ce9f963e5b0daf2372a1d286a874f42a96cd81",
+        "rev": "9d5a211a84ed4612ef122629a829f1f10bb71e79",
         "type": "github"
       },
       "original": {
@@ -185,11 +194,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792526520,
-        "narHash": "sha256-3hSJlv8mUVnZPMWK2+CM7a9O+nR6Z4mCh27NfLCmTPc=",
+        "lastModified": 1797949780,
+        "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "cedd626e11b635470fa6f9fdb8ad79b0075dd7f9",
+        "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
         "type": "github"
       },
       "original": {
@@ -247,10 +256,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1780578781,
-        "narHash": "sha256-4GJvtIz9IlhOXqLmdlllzmCVfWQhtuGgxQ2TOyPYS1A=",
+        "lastModified": 1795204355,
+        "narHash": "sha256-Mei0mVGWcZJX57fN2ULNHEzbnspFWrgLkjPcNHPmx1k=",
         "ref": "refs/heads/master",
-        "rev": "04581c52e0be5f9436931dc1149438a35bf68acb",
+        "rev": "26545fbebe71b8393aede39b9c6309b7cff2c226",
         "shallow": true,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/dp3.git"
@@ -295,10 +304,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1780491854,
-        "narHash": "sha256-OuLiPRP5ZdyHDJS5h0bLrV0w2CiBaWlD4wPCbqyIxKI=",
+        "lastModified": 1795195015,
+        "narHash": "sha256-Dn7SGhZO5/rTnJeuNAQ4Lny4KF0DDP6dYhZ/TT4KEQY=",
         "ref": "refs/heads/master",
-        "rev": "462424211dcbcb7222f068afcc5c7fe3362ef597",
+        "rev": "81e734f01660fbd66d73a9d2ff863d6dab702cf0",
         "shallow": true,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/everybeam.git"
@@ -339,11 +348,11 @@
         "rust-analyzer-src": "rust-analyzer-src_2"
       },
       "locked": {
-        "lastModified": 1793018157,
-        "narHash": "sha256-kArfwGR+jBZHzYf2+4Bp9SIfYikKlM8GfxlvO/TV1Oo=",
+        "lastModified": 1798288973,
+        "narHash": "sha256-1ho33fVBwXYfoSXGH1KFuC+WZP7ZDdOdvb2LL6IYo8I=",
         "owner": "nix-community",
         "repo": "fenix",
-        "rev": "39ed929ecdac73f1d4f6adeb416399f1eb052ab4",
+        "rev": "c29c9fd2322467c490bd254fbc8bd44c25051aa3",
         "type": "github"
       },
       "original": {
@@ -360,11 +369,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1792987353,
-        "narHash": "sha256-j2fQBuAS17z5k4TkOktU8be7DCNuzzjbKps0CJkltIY=",
+        "lastModified": 1798272428,
+        "narHash": "sha256-yYvw8gnH9+wsPzuzQfeObus5+VZy87vWhwbTjDamnNQ=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "058d0adf37456c70e50e52b34640d1d555ff9653",
+        "rev": "4a48da8fed989b0916fa0f8d246912624bba66f0",
         "type": "gitlab"
       },
       "original": {
@@ -377,11 +386,11 @@
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
-        "lastModified": 1783570805,
-        "narHash": "sha256-ptl5aRlCv9/uRSv2u8Hq8UFVFeZ6Q/bT049bpqNgc3w=",
+        "lastModified": 1797823750,
+        "narHash": "sha256-ASOzp9iZumxqkUZW3Ta2ElA0Xj2LDvLdviU5fm6rTlM=",
         "owner": "rafaelmardojai",
         "repo": "firefox-gnome-theme",
-        "rev": "5602ed62d638142c1ab31dccd01dfbfb28841225",
+        "rev": "3df2f8e4ada03d45f98ddd8cdc7e818a20f9af6b",
         "type": "github"
       },
       "original": {
@@ -393,16 +402,37 @@
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
+          "hermes-agent",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1790898470,
+        "narHash": "sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "024633cd702b10285db5cb19b40ad48d2399ba60",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-parts_2": {
+      "inputs": {
+        "nixpkgs-lib": [
           "stylix",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1782949081,
-        "narHash": "sha256-vp6Y/Grm98ESt6ceOkWiHWyZRDV3J1RID4w+6NWK9yA=",
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "17c9d6cdfc60c64f4ee8d306f9bc0b4ccb51481e",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
         "type": "github"
       },
       "original": {
@@ -449,11 +479,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
         "type": "github"
       },
       "original": {
@@ -467,11 +497,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
         "type": "github"
       },
       "original": {
@@ -520,16 +550,43 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1792697326,
-        "narHash": "sha256-2UBK0jdmPANGaeAIoVOZY+hSPB2Gy13ZuZeSxP3vF8k=",
+        "lastModified": 1798198005,
+        "narHash": "sha256-t14xMSez8GbHLJc1ZN+X1s1xQcZmaor+Tbjhg5WeeJ0=",
         "owner": "nixos",
         "repo": "nixos-hardware",
-        "rev": "1b418b8f203e49a92f250f8babdd19af1b6f7a7f",
+        "rev": "59f3954e7d118fec6b5e002821e36bbf5d246bab",
         "type": "github"
       },
       "original": {
         "owner": "nixos",
         "repo": "nixos-hardware",
+        "type": "github"
+      }
+    },
+    "hermes-agent": {
+      "inputs": {
+        "flake-parts": "flake-parts",
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pyproject-build-systems": "pyproject-build-systems",
+        "pyproject-nix": "pyproject-nix",
+        "uv2nix": "uv2nix"
+      },
+      "locked": {
+        "lastModified": 1798295424,
+        "narHash": "sha256-SPbszqz0XOio9DYGe2LbihJ8yYO3sp3bl5Kf9TemOiU=",
+        "owner": "NousResearch",
+        "repo": "hermes-agent",
+        "rev": "e366b0188e89e0282de9c31873a6ec794eeb6c0d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NousResearch",
+        "repo": "hermes-agent",
         "type": "github"
       }
     },
@@ -540,11 +597,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793029262,
-        "narHash": "sha256-CN3Y4hnAjOvvnHFbUE7ogKko0/hM3/ZWPobSpQn/qsQ=",
+        "lastModified": 1798249372,
+        "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b256132d1134c8d73b99b3c33f6b8e6f7bf3727f",
+        "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
         "type": "github"
       },
       "original": {
@@ -578,10 +635,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1780481049,
-        "narHash": "sha256-jC1SX3J2xx4xc8j3NQ+cCalpY+SKsTFaAjmziIVJ/Tc=",
+        "lastModified": 1795183795,
+        "narHash": "sha256-v8PhstFt1fZPLG3AhDR7mKTgfPU8LkwKRSnN+z+HJP0=",
         "ref": "refs/heads/master",
-        "rev": "c6d8ada1a8de2315d0d1e8e4dea58655c9351408",
+        "rev": "b1dd34ca34063e8ed9b68b5422991a4810000660",
         "shallow": true,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-sdp-func-idg.git"
@@ -599,11 +656,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792737899,
-        "narHash": "sha256-P0/GhewcEQmAbzq3QunNWY2jLJaYH9F6c/5dEM/jQ4M=",
+        "lastModified": 1798120042,
+        "narHash": "sha256-OF24AGNBAzo46raRPbYagAlIXutoG8zq9kwn0zvukt0=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "bb0b90dbd54e207100de72b5dcbe3188c98a4b69",
+        "rev": "01dde221faa09bec1d8a34520c7dfba645eacb13",
         "type": "github"
       },
       "original": {
@@ -615,11 +672,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1789546076,
-        "narHash": "sha256-vWkSk5bbfTqdtMoSgD9FshACO8JCvXTFi+3cqEp0mH0=",
-        "rev": "b1b875982b17dabde9b4a37f3e229e74913e6db3",
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1074753.b1b875982b17/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -644,11 +701,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1792898606,
-        "narHash": "sha256-Mg3rRjsbMqhSMxop5PYMXos8SwAjejrxSgVThTvP9eg=",
+        "lastModified": 1798067562,
+        "narHash": "sha256-A6OQcR0uixYqRPYj4NhukmyBaryzfQWWkq9LRHEUMyI=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "1f607aa79b6356ed45d3cd3c8079c196e79efa2c",
+        "rev": "90465a9eff07498f9617c2a97f2a048a421ea0e7",
         "type": "github"
       },
       "original": {
@@ -660,11 +717,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1792773339,
-        "narHash": "sha256-rZLrzrC6i+jnTAlvPZHogKDulY7WWDEv9hJeHieO7Zw=",
+        "lastModified": 1798133650,
+        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
         "type": "github"
       },
       "original": {
@@ -686,11 +743,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1785549842,
-        "narHash": "sha256-DCwBZmGsySF7oKGTRgEv2HvpxVXkHT+38VhTM76k0B4=",
+        "lastModified": 1798135265,
+        "narHash": "sha256-uTIfo79e1ztgiyf5ekG7+23Iu6dywjCWcpnGYKVCt44=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "a9f987b57594e845e3e5cdd423b9a70846d70308",
+        "rev": "1251378e8278fd4f9ef95b6feab7dfb4945c1a82",
         "type": "github"
       },
       "original": {
@@ -729,11 +786,11 @@
         "ska-sdp-func": "ska-sdp-func"
       },
       "locked": {
-        "lastModified": 1787640946,
-        "narHash": "sha256-gBJrcSM/XfELRyiBG8lML010mok13voDicRuZOGykzk=",
+        "lastModified": 1795247773,
+        "narHash": "sha256-DJqRDsNFIiXXINTM0SGxvRXUa8941cgEtNI4rjV/dl8=",
         "owner": "phdenzel",
         "repo": "oskar",
-        "rev": "45d4916bffb08eb3ea9234b21a868ab226f11395",
+        "rev": "46427217ddef173a758adfbc1ac2a787246ae313",
         "type": "gitlab"
       },
       "original": {
@@ -790,6 +847,56 @@
         "url": "ssh://git@github.com/phdenzel/wallpapers"
       }
     },
+    "pyproject-build-systems": {
+      "inputs": {
+        "nixpkgs": [
+          "hermes-agent",
+          "nixpkgs"
+        ],
+        "pyproject-nix": [
+          "hermes-agent",
+          "pyproject-nix"
+        ],
+        "uv2nix": [
+          "hermes-agent",
+          "uv2nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792499785,
+        "narHash": "sha256-mGOkvueuMGSRiD75ccxFzfEvSlIU9ztjFluHMKOtogY=",
+        "owner": "pyproject-nix",
+        "repo": "build-system-pkgs",
+        "rev": "a17819c85163988e063806ffc4f6d2716bc8ead8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "build-system-pkgs",
+        "type": "github"
+      }
+    },
+    "pyproject-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "hermes-agent",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791657700,
+        "narHash": "sha256-vcCAvhtA7hG+/gOge29hYHy7I/dLkIsr5nLx4sFEQic=",
+        "owner": "pyproject-nix",
+        "repo": "pyproject.nix",
+        "rev": "ddc400a6883b042646d0940e65971bb7f7e96107",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "pyproject.nix",
+        "type": "github"
+      }
+    },
     "radler": {
       "inputs": {
         "aocommon": [
@@ -819,10 +926,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1780485028,
-        "narHash": "sha256-iBPKNzPkdHHZlWuoKa4Zn4juQHKgPvHeUnMD3hhe3wo=",
+        "lastModified": 1795195015,
+        "narHash": "sha256-BXg4DZQEbzKMY7mS3tP4c96T+4S6RF/0ebjfOhSosFE=",
         "ref": "refs/heads/main",
-        "rev": "0926dc61d5d29d29f8c9e94e605fe7e7086bb0e5",
+        "rev": "4361edf18adb311bceb69b757659956a49b60e8f",
         "shallow": true,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-sdp-func-radler.git"
@@ -840,6 +947,7 @@
         "fenix": "fenix_2",
         "firefox-addons": "firefox-addons",
         "hardware": "hardware",
+        "hermes-agent": "hermes-agent",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_2",
@@ -875,11 +983,11 @@
     "rust-analyzer-src_2": {
       "flake": false,
       "locked": {
-        "lastModified": 1792691653,
-        "narHash": "sha256-3/DMV3Lpmthk6OV2b7bJSJ5Okouyvl755YZENyLwllo=",
+        "lastModified": 1798203553,
+        "narHash": "sha256-GWMDMg6hW7gvuNu0fdDHdvH5reKz0qrcKeyAUJiCthg=",
         "owner": "rust-lang",
         "repo": "rust-analyzer",
-        "rev": "0c4d74686b21f2b3bd8872b6d3cf36ad2e740d49",
+        "rev": "7a25ec2e3a7927483fe7a61937c6dbc4c47ed87c",
         "type": "github"
       },
       "original": {
@@ -913,10 +1021,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1780480939,
-        "narHash": "sha256-912nmecZsoWeWAHXAR9F2ZBFD5NiI0vUHUc5nvZrMzQ=",
+        "lastModified": 1795185176,
+        "narHash": "sha256-ELbcyJRqUOPjKQoAYetI91Mom/EtGXlTiUOMYWNPHGA=",
         "ref": "refs/heads/master",
-        "rev": "506a3aae61a824c4faa82d4c675f074754e32fa7",
+        "rev": "8f0331080362ef75eb7a18996e08e12b1711a2e1",
         "shallow": true,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/schaapcommon.git"
@@ -939,14 +1047,14 @@
         ]
       },
       "locked": {
-        "lastModified": 1787663206,
-        "narHash": "sha256-+x1y2nmuZMB1YreLYvNWaeDhdFAeJwz2R/rPSVvcoMQ=",
+        "lastModified": 1795180010,
+        "narHash": "sha256-+205SWInPUGZPiR44xxvfy5xsHSaCRFfNCf2ppFSLqY=",
         "type": "tarball",
-        "url": "https://gitlab.com/phdenzel/ska-low-tmdata/-/archive/b7c381002842a4ba34a12df13596b49fdfbd8d0b/ska-low-tmdata-b7c381002842a4ba34a12df13596b49fdfbd8d0b.tar.gz"
+        "url": "https://gitlab.com/phdenzel/ska-low-tmdata/-/archive/d6d3b341c8ab78f787620fd8bd70be8963732b8f/ska-low-tmdata-d6d3b341c8ab78f787620fd8bd70be8963732b8f.tar.gz"
       },
       "original": {
         "type": "tarball",
-        "url": "https://gitlab.com/phdenzel/ska-low-tmdata/-/archive/b7c381002842a4ba34a12df13596b49fdfbd8d0b/ska-low-tmdata-b7c381002842a4ba34a12df13596b49fdfbd8d0b.tar.gz"
+        "url": "https://gitlab.com/phdenzel/ska-low-tmdata/-/archive/d6d3b341c8ab78f787620fd8bd70be8963732b8f/ska-low-tmdata-d6d3b341c8ab78f787620fd8bd70be8963732b8f.tar.gz"
       }
     },
     "ska-ost-array-config": {
@@ -959,11 +1067,11 @@
         "ska-sdp-func-python": "ska-sdp-func-python"
       },
       "locked": {
-        "lastModified": 1787664979,
-        "narHash": "sha256-qpTJ8MxgGJlNVoJvn4nvVude/6zRPuTY4eq8A0R35N0=",
+        "lastModified": 1795248302,
+        "narHash": "sha256-lUKUX0Lg/3rMFGVlenTqaarMscJS2rAYH9f6g4I3nBM=",
         "owner": "phdenzel",
         "repo": "ska-ost-array-config",
-        "rev": "97775d007276c3542407c9569a5c705871910a81",
+        "rev": "551771630326a437ef4fcff2dbcc02cbbde52275",
         "type": "gitlab"
       },
       "original": {
@@ -990,11 +1098,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787662019,
-        "narHash": "sha256-itMXQOxQ+FwUcnM7LO2R4IzFTkN41ovO1LXXMyaZxgQ=",
+        "lastModified": 1795174092,
+        "narHash": "sha256-4Y1Hil3CeO1GwL3I9K78ORkqgZj24tQgp+wzsrtPqVY=",
         "ref": "refs/heads/main",
-        "rev": "bfe97e1dfb729d859381f9e04705c33ce4cda09b",
-        "revCount": 2966,
+        "rev": "e001fb0c0d834a12d1705fab43975ead1ab68245",
+        "revCount": 3073,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-schemas.git"
       },
@@ -1018,10 +1126,10 @@
         "ska-telmodel": "ska-telmodel"
       },
       "locked": {
-        "lastModified": 1787664941,
-        "narHash": "sha256-611GR7jKgq1Q75U2mOGIbZpmY1DAuBVaRQZKum429P4=",
+        "lastModified": 1795203685,
+        "narHash": "sha256-lPHLpNsGD8wJykZYbjIbnQud61mvcykaGRr/mzy5/1o=",
         "ref": "refs/heads/main",
-        "rev": "bfe3b31d0e595d9e18d6528751505019a22071d9",
+        "rev": "2da5b222244c4c232ff992bb085f8e50229ba906",
         "shallow": true,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-sdp-datamodels.git"
@@ -1044,11 +1152,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1780651410,
-        "narHash": "sha256-ZNHrBf6YbVUm9Y599qbalieFP5MZR2C8P8XvU8GKuw0=",
+        "lastModified": 1795180010,
+        "narHash": "sha256-1McYvVcpSiugZns/L8neW5Oe1neDn2mKg6WG3g6M5Gw=",
         "ref": "refs/heads/main",
-        "rev": "2acfd7732072da5c8aba2dd1835ed57faec85973",
-        "revCount": 1018,
+        "rev": "3a1c1aada5bdbe70495aabf261ecf8736258e757",
+        "revCount": 1093,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-sdp-func.git"
       },
@@ -1079,11 +1187,11 @@
         "ska-sdp-func": "ska-sdp-func_2"
       },
       "locked": {
-        "lastModified": 1787664953,
-        "narHash": "sha256-joFTTsGZyt6RSSqA/45IKPwCeeJ2SnObiIa3Jl1ccK4=",
+        "lastModified": 1795247773,
+        "narHash": "sha256-6wYhqUuDbma7xnhBL1lV8ap3BgoCjZTEumOPgzfYZe8=",
         "ref": "refs/heads/main",
-        "rev": "08743802e345bc2efcfc5ceab33aa096954289fa",
-        "revCount": 679,
+        "rev": "4992d2bb338e4c30dd706ddd0652812d0653ea82",
+        "revCount": 755,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-sdp-func-python.git"
       },
@@ -1106,10 +1214,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1787663194,
-        "narHash": "sha256-zxvL72jot5jwUZO3epszIoUaQmV3dgqp4qAkYs6eIUo=",
+        "lastModified": 1795180010,
+        "narHash": "sha256-1McYvVcpSiugZns/L8neW5Oe1neDn2mKg6WG3g6M5Gw=",
         "ref": "refs/heads/main",
-        "rev": "dd4ceda827d7beba93cd936c214165bf4cca27d1",
+        "rev": "3a1c1aada5bdbe70495aabf261ecf8736258e757",
         "shallow": true,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-sdp-func.git"
@@ -1138,11 +1246,11 @@
         "ska-telmodel-client": "ska-telmodel-client"
       },
       "locked": {
-        "lastModified": 1787664932,
-        "narHash": "sha256-IR8Q8RFrHLE623XN93yBxzqSy0ffUuPm/rfyUrmqPzY=",
+        "lastModified": 1795196425,
+        "narHash": "sha256-oBCesm+3kmPfuFMO0rY6Lo76cJRdXzHg25TU5rnzzN8=",
         "ref": "refs/heads/master",
-        "rev": "57fdc51ea19f122f028adb3bafbaa039b944823e",
-        "revCount": 2760,
+        "rev": "85c18667e16eef5a43c58a411a4f9ecfa2f5c298",
+        "revCount": 2768,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-telmodel.git"
       },
@@ -1176,11 +1284,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787662030,
-        "narHash": "sha256-N+iPgSu7ArtuWOr70CoXDpBoxUMhSmH7/4v7U7niBdY=",
+        "lastModified": 1795184736,
+        "narHash": "sha256-GD89hge/3hx8+PLdSnVsEa4UHnsT6DarX5bkkXEAb9k=",
         "ref": "refs/heads/main",
-        "rev": "4f2b4f1f554de05a171292dbf24f285e5ae86be1",
-        "revCount": 2640,
+        "rev": "b129074d37dfc2eb806eb58d318260279af831fb",
+        "revCount": 2693,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-telmodel-client.git"
       },
@@ -1196,11 +1304,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792809984,
-        "narHash": "sha256-KV+CaZX7QS0hcdKxwGKehDb1jmUgx6lbkTPpaoIW5Nw=",
+        "lastModified": 1796704025,
+        "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "442449fa7b1fe6c692d0103ac9fc8f9e82931cf3",
+        "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
         "type": "github"
       },
       "original": {
@@ -1216,7 +1324,7 @@
         "base16-helix": "base16-helix",
         "base16-vim": "base16-vim",
         "firefox-gnome-theme": "firefox-gnome-theme",
-        "flake-parts": "flake-parts",
+        "flake-parts": "flake-parts_2",
         "gnome-shell": "gnome-shell",
         "nixpkgs": [
           "nixpkgs"
@@ -1229,11 +1337,11 @@
         "tinted-zed": "tinted-zed"
       },
       "locked": {
-        "lastModified": 1792920263,
-        "narHash": "sha256-2pkE97wOXAYIn2/Nhs9y+iR0qVT+g/3UtukXdkywxXc=",
+        "lastModified": 1798241621,
+        "narHash": "sha256-zd/L+cAfFntSCH21UnCclwcpSAkP8e6x6fn4SF0v+38=",
         "owner": "danth",
         "repo": "stylix",
-        "rev": "3e27b6c499e507df6e3bb8eca3614f5c95e28140",
+        "rev": "a8619dc492ca595b21330e3b0b0ff2bc6fe1a5a8",
         "type": "github"
       },
       "original": {
@@ -1259,11 +1367,11 @@
     },
     "systems_2": {
       "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
         "owner": "nix-systems",
         "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
         "type": "github"
       },
       "original": {
@@ -1274,11 +1382,11 @@
     },
     "systems_3": {
       "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
         "owner": "nix-systems",
         "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
         "type": "github"
       },
       "original": {
@@ -1289,16 +1397,15 @@
     },
     "systems_4": {
       "locked": {
-        "lastModified": 1774449309,
-        "narHash": "sha256-brhZ8DmuGtzkCYHJg4HEd602amKm89Y9ytsFZ5uWD1w=",
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
         "owner": "nix-systems",
         "repo": "default",
-        "rev": "c29398b59d2048c4ab79345812849c9bd15e9150",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
         "type": "github"
       },
       "original": {
         "owner": "nix-systems",
-        "ref": "future-26.11",
         "repo": "default",
         "type": "github"
       }
@@ -1338,11 +1445,11 @@
     "tinted-schemes": {
       "flake": false,
       "locked": {
-        "lastModified": 1785153830,
-        "narHash": "sha256-fNdfCTeCXU3tZG3TMincd+u68qBHQgCr2Ljr/M1mWP0=",
+        "lastModified": 1796070747,
+        "narHash": "sha256-aN2/dKjE+lLJN/2z+igmUU17+df9ayfnqeqQqQsw80E=",
         "owner": "tinted-theming",
         "repo": "schemes",
-        "rev": "9bd28ed313560db3c5b605c63bc4e309e78e3fc8",
+        "rev": "6f92e2d42f1ecff784a7a7b2e1dc9da00a97b8b6",
         "type": "github"
       },
       "original": {
@@ -1354,11 +1461,11 @@
     "tinted-tmux": {
       "flake": false,
       "locked": {
-        "lastModified": 1785031658,
-        "narHash": "sha256-mZp9O2LjzdMzlqQF3l3fjqsuPBzXy+1qTfBEUGjTlpk=",
+        "lastModified": 1797160153,
+        "narHash": "sha256-RroVRu2cDq6oKkz+Wh4eAhI05M2erlzCaG4jh64CrCQ=",
         "owner": "tinted-theming",
         "repo": "tinted-tmux",
-        "rev": "5d2c67f61ea7af36f16865ab6d541cdba41dc257",
+        "rev": "8a1a4f8c850b3645764c14eb53c4c678124d1d02",
         "type": "github"
       },
       "original": {
@@ -1370,16 +1477,41 @@
     "tinted-zed": {
       "flake": false,
       "locked": {
-        "lastModified": 1785030526,
-        "narHash": "sha256-klZf8UviewRkxuu74Bhbq6tqy7oxebQC7UVRWbbtQxU=",
+        "lastModified": 1795926883,
+        "narHash": "sha256-b+aa7GWk+9UWMUNNZkH9jXbVfVAlon5dc9ScoRbCwSw=",
         "owner": "tinted-theming",
         "repo": "base16-zed",
-        "rev": "16f5a8adf4a6b1310d0a61ab172de963e8f76a02",
+        "rev": "bda409af11bb9518e8934646378143f7f383f2e0",
         "type": "github"
       },
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
+        "type": "github"
+      }
+    },
+    "uv2nix": {
+      "inputs": {
+        "nixpkgs": [
+          "hermes-agent",
+          "nixpkgs"
+        ],
+        "pyproject-nix": [
+          "hermes-agent",
+          "pyproject-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792666911,
+        "narHash": "sha256-UWo7wDPi00YXOI1Io7g4vGKuCSPJ863kHJVDzsgqtoM=",
+        "owner": "pyproject-nix",
+        "repo": "uv2nix",
+        "rev": "0fdaa03ea3c3c16dbb1fe4d69108f07227a4b42d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "uv2nix",
         "type": "github"
       }
     }
