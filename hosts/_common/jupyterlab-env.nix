@@ -3,21 +3,14 @@
 # `ml = true` adds the ML kernel's extra packages.
 {
   pkgs,
-  inputs,
   ml ? false,
+  ...
 }: let
   inherit (pkgs) lib;
   rocmSupport = pkgs.config.rocmSupport or false;
   rocmTargets = pkgs.config.rocmTargets or [];
 
-  # Stable, because unstable's torch 2.13 needs aotriton 0.12b and nixpkgs
-  # ships 0.11.1b.
-  stable = pkgs.stable.appendOverlays [
-    (import ../../overlays/oskar.nix {inherit inputs;})
-    (import ../../overlays/ska-ost-array-config.nix {inherit inputs;})
-  ];
-
-  python = stable.python313.override {
+  python = pkgs.python313.override {
     packageOverrides = _: pyPrev: {
       torch =
         if !rocmSupport
@@ -39,7 +32,7 @@
     };
   };
 
-  oskarpy = stable.oskarpy.override {
+  oskarpy = pkgs.oskarpy.override {
     python3Packages = python.pkgs;
   };
 
@@ -54,7 +47,7 @@
       torch
       torchvision
     ];
-    src = stable.fetchPypi {
+    src = pkgs.fetchPypi {
       inherit pname version;
       # dist = "py3";
       # python = "py3";
@@ -63,7 +56,7 @@
     doCheck = false;
     meta = {
       description = "Where you find all the state-of-the-art cooking utensils (salt, pepper, gradient descent...  the usual).";
-      license = stable.lib.licenses.gpl3Plus;
+      license = lib.licenses.gpl3Plus;
     };
   };
 in
