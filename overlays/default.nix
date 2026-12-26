@@ -23,20 +23,24 @@ in {
   # https://nixos.wiki/wiki/Overlays
   modifications = final: prev: {
     # example = addPatches prev.example [./example.diff];
-    glances = prev.glances.overrideAttrs (oldAttrs:
-      if final.stdenv.hostPlatform.isAarch64
-      then {
+    glances = prev.glances.overrideAttrs (
+      {
+        # The v5.0.0.1 release still declares version 5.0.0 in its metadata.
+        dontCheckPythonMetadata = true;
+      }
+      // final.lib.optionalAttrs final.stdenv.hostPlatform.isAarch64 {
         doCheck = false;
         doInstallCheck = false;
         nativeCheckInputs = [];
         checkInputs = [];
       }
-      else {
-        # The RESTful tests boot a glances web server on localhost:61235 and
-        # poll it; the server never comes up in the Nix sandbox, so every
-        # request dies with ECONNREFUSED.
-        disabledTestPaths = (oldAttrs.disabledTestPaths or []) ++ ["tests/test_restful.py"];
-      });
+    );
+
+    # pname differs from the project name in its metadata.
+    proton-vpn = prev.proton-vpn.overrideAttrs {dontCheckPythonMetadata = true;};
+
+    # gnustep-base fails to configure on unstable (no -fconstant-string-class).
+    xarchiver = prev.xarchiver.override {inherit (final.stable) unar;};
 
     # update/extract/cluster-only/label re-exec `sys.executable -m graphify` to pin
     # PYTHONHASHSEED; the bare interpreter lacks the wrapper's site-packages, so
@@ -46,13 +50,28 @@ in {
     });
 
     # Python package fixes (applied to every interpreter's package set).
-    # pythonPackagesExtensions =
-    #   (prev.pythonPackagesExtensions or [])
-    #   ++ [
-    #     (pyFinal: pyPrev: {
-    #       
-    #     })
-    #   ];
+    pythonPackagesExtensions =
+      (prev.pythonPackagesExtensions or [])
+      ++ [
+        (pyFinal: pyPrev: {
+          # Marked broken upstream (pins isort<9; tests import a removed
+          # inline_snapshot module), yet tree-sitter-config needs it at build
+          # time to generate its bindings, which graphify pulls in.
+          datamodel-code-generator = pyPrev.datamodel-code-generator.overridePythonAttrs (oldAttrs: {
+            pythonRelaxDeps = (oldAttrs.pythonRelaxDeps or []) ++ ["isort"];
+            doCheck = false;
+            meta = oldAttrs.meta // {broken = false;};
+          });
+          # Functional test regression_4680 emits the wrong messages on 3.13.
+          pylint =
+            if pyPrev.pythonOlder "3.14"
+            then
+              pyPrev.pylint.overridePythonAttrs (oldAttrs: {
+                disabledTests = (oldAttrs.disabledTests or []) ++ ["regression_4680"];
+              })
+            else pyPrev.pylint;
+        })
+      ];
   };
 
   # Alias inputs.nixpkgs-stable to pkgs.stable,
