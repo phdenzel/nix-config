@@ -13,8 +13,18 @@ in {
   additions = final: _prev: import ../pkgs {pkgs = final;};
 
   # Radio astronomical simulation tools
-  oskar = import ./oskar.nix {inherit inputs;};
-  ska-ost-array-config = import ./ska-ost-array-config.nix {inherit inputs;};
+  oskar = inputs.oskar.overlays.default;
+  ska-ost-array-config = final: prev: let
+    ska = inputs.ska-ost-array-config.overlays.default final prev;
+  in
+    ska
+    // {
+      # The overlay bumps casacore to 3.8.2, which already contains nixpkgs'
+      # backport of upstream commit 14b62e2e.
+      casacore = ska.casacore.overrideAttrs (oldAttrs: {
+        patches = builtins.filter (p: !(final.lib.hasInfix "14b62e2e44680fb2" (toString p))) (oldAttrs.patches or []);
+      });
+    };
 
   # Declarative Rust toolchains (provides pkgs.fenix)
   rust = inputs.fenix.overlays.default;
