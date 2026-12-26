@@ -27,7 +27,6 @@ with lib; {
   environment.systemPackages = with pkgs; [
     bibata-cursors
     clipse
-    (flameshot.override {enableWlrSupport = true;})
     grim
     hyprcursor
     hyprpaper
