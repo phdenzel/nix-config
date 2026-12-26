@@ -72,6 +72,14 @@ in {
             doCheck = false;
             meta = oldAttrs.meta // {broken = false;};
           });
+          # Upstream caps scikit-build-core <1.1 only for free-threaded CI builds.
+          ducc0 = pyPrev.ducc0.overridePythonAttrs (oldAttrs: {
+            postPatch =
+              (oldAttrs.postPatch or "")
+              + ''
+                substituteInPlace pyproject.toml --replace-fail '"scikit-build-core>=1.0,<1.1"' '"scikit-build-core>=1.0"'
+              '';
+          });
           # Functional test regression_4680 emits the wrong messages on 3.13.
           pylint =
             if pyPrev.pythonOlder "3.14"
