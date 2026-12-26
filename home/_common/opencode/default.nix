@@ -27,9 +27,8 @@
           ]
           else [
             "qwen3.6:35b-a3b-coding"
-            "qwen3.8:27b-q8_0"
+            "qwen4:35b-a3b"
             "gemma4:12b"
-            "qwen3-vl:30b-a3b-instruct"
           ]
         ) (_: {});
       };

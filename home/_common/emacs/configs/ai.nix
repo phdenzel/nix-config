@@ -17,8 +17,8 @@
       ("qwen3.6-coding" . (make-llm-ollama
                   :chat-model "qwen3.6:35b-a3b-coding"
                   :embedding-model "embeddinggemma-2:740m"))
-      ("qwen3.8" . (make-llm-ollama
-                  :chat-model "qwen3.8:27b-q8_0"
+      ("qwen4" . (make-llm-ollama
+                  :chat-model "qwen4:35b-a3b"
                   :embedding-model "embeddinggemma-2:740m"))
     '';
 in {
