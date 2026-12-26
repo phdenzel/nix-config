@@ -23,6 +23,7 @@
       ../_common/btop
       # ../_common/bun
       ../_common/claude-code
+      ../_common/codex
       # ../_common/dconf
       ../_common/dircolors
       # ../_common/editorconfig
@@ -36,6 +37,7 @@
       ../_common/git
       ../_common/herdr
       ../_common/ollama-models
+      ../_common/opencode
       ../_common/pi-coding-agent
       ../_common/protonmail
       # ../_common/imv
