@@ -14,12 +14,12 @@ flash-sd DEVICE IMG=shell('ls ./result/sd-image/nixos-image-sd-card-*.img'):
 	sudo dd if={{IMG}} of={{DEVICE}} status=progress bs=4M conv=fsync
 
 # Show install commands
-help-install MACHINE="idun":
+help-install MACHINE:
     @echo "just disko {{MACHINE}}"
     @echo "just iso-install"
 
 # Dry-run the disko configuration (formatting and mounting) for specified machine.
-test-disko MACHINE="idun":
+test-disko MACHINE:
     sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko -- --mode destroy,format,mount --dry-run ./hosts/{{MACHINE}}/disk-config.nix
 
 # Step 1 for fresh install:

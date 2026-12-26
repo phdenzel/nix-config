@@ -13,7 +13,6 @@
       #munin:     raspberry pi
       #hugin:     raspberry pi
       #loki:      raspberry pi
-      #idun:      VM for new config development
   '';
 
   nixConfig = {
@@ -204,7 +203,6 @@
       // (nixosMachineWithHM {name = "sol";})
       // (nixosMachineWithHM {name = "fenrix";})
       // (nixosMachineWithHM {name = "ygdrasil";})
-      // (nixosMachineWithHM {name = "idun";})
       // (nixosMachine {
         name = "heimdall";
         system = "aarch64-linux";
@@ -222,7 +220,6 @@
       (hmMachineConf {name = "phinix";})
       // (hmMachineConf {name = "sol";})
       // (hmMachineConf {name = "fenrix";})
-      // (hmMachineConf {name = "ygdrasil";})
-      // (hmMachineConf {name = "idun";});
+      // (hmMachineConf {name = "ygdrasil";});
   };
 }

@@ -27,15 +27,6 @@
     };
 
     # Home environment
-    "idun" = {
-      HostName = "idun.home";
-      User = "phdenzel";
-      Port = 22220;
-      IdentityFile = "~/.ssh/id_ed25519";
-      Compression = false;
-      ForwardAgent = true;
-      AddKeysToAgent = "yes";
-    };
     "ygdrasil" = {
       HostName = "ygdrasil.home";
       User = "phdenzel";

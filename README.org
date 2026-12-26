@@ -17,7 +17,6 @@ not, inspect the ~justfile~ and run the underlying commands directly.
 | ~asahi~    | macOS laptop (nix-darwin)            | aarch64-darwin |
 | ~ygdrasil~ | NAS and self-hosted services         | x86_64-linux   |
 | ~heimdall~ | Raspberry Pi (DNS, proxy, headscale) | aarch64-linux  |
-| ~idun~     | VM (config dev)                      | x86_64-linux   |
 
 All NixOS hosts except ~heimdall~ include home-manager as a NixOS
 module; ~asahi~ includes it as a nix-darwin module.
