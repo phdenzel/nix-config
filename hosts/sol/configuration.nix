@@ -90,6 +90,7 @@ in {
   };
 
   # Hardware customization
+  services.power-profiles-daemon.enable = true;
   nixpkgs.config.rocmSupport = true;
   # Radeon 8060S (Strix Halo)
   nixpkgs.config.rocmTargets = ["gfx1151"];
