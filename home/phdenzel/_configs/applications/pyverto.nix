@@ -1,15 +1,16 @@
 {pkgs, ...}: {
   home.packages = let
+    rev = "077d8c850df17a9e084ae005c0a3f551bd677e10";
     default = builtins.fetchurl {
-      url = "https://raw.githubusercontent.com/phdenzel/pyverto/refs/heads/main/default.nix";
-      sha256 = "sha256:1m5xzxrpy5vg6ffxvvjwk8db9a9ljm0yg5awmvwqkffq3286sz9q";
+      url = "https://raw.githubusercontent.com/phdenzel/pyverto/${rev}/default.nix";
+      sha256 = "sha256:1cxcxd7j4kfz0fiibiqb9haddni8ilybwiwxsrsq9sdqgpi8qm9b";
     };
     pyverto = pkgs.callPackage default {
       src = pkgs.fetchFromGitHub {
         owner = "phdenzel";
         repo = "pyverto";
-        rev = "main";
-        sha256 = "sha256-gt8VMIm22ao7FumP+lfraoUMPTht8GBSYXRSPdm+sUU=";
+        inherit rev;
+        sha256 = "sha256-CGJFjSvNfop8naB61nx76n7Y8Z0vnDUkep+c6ccQ7sk=";
       };
     };
   in
