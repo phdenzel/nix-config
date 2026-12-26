@@ -16,7 +16,7 @@ flash-sd DEVICE IMG=shell('ls ./result/sd-image/nixos-image-sd-card-*.img'):
 # Show install commands
 help-install MACHINE:
     @echo "just disko {{MACHINE}}"
-    @echo "just iso-install"
+    @echo "just install {{MACHINE}}"
 
 # Dry-run the disko configuration (formatting and mounting) for specified machine.
 test-disko MACHINE:
