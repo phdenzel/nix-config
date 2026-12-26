@@ -78,6 +78,17 @@ in {
                 disabledTests = (oldAttrs.disabledTests or []) ++ ["regression_4680"];
               })
             else pyPrev.pylint;
+          # 0.4.2 clashes with pytest-astropy's -R option on pytest >= 9.2.
+          pytest-remotedata = pyPrev.pytest-remotedata.overridePythonAttrs {
+            version = "0.4.3";
+            src = pyFinal.fetchPypi {
+              pname = "pytest_remotedata";
+              version = "0.4.3";
+              hash = "sha256-KXFPu+rWyeUD9WHeCGbFjcedFaXLFUgLsrlTYmMlAuQ=";
+            };
+            build-system = with pyFinal; [hatchling hatch-vcs];
+            dependencies = [pyFinal.packaging];
+          };
         })
       ];
   };
