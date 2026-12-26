@@ -13,6 +13,7 @@
   };
 
   imports = [
+    ./credentials.nix
     ./devices.nix
     ./folders.nix
     ./ignores.nix

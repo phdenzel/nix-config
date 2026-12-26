@@ -167,8 +167,13 @@
     }: {
       "phdenzel@${name}" = lib.homeManagerConfiguration {
         extraSpecialArgs = {inherit inputs outputs system;};
-        pkgs = pkgsFor."${system}";
+        pkgs = import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+          overlays = builtins.attrValues outputs.overlays;
+        };
         modules = [
+          ./home/phdenzel/standalone.nix
           (./. + "/home/phdenzel/${name}.nix")
           ./home/phdenzel
         ];
