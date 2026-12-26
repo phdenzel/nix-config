@@ -786,11 +786,11 @@
         "ska-sdp-func": "ska-sdp-func"
       },
       "locked": {
-        "lastModified": 1795247773,
-        "narHash": "sha256-DJqRDsNFIiXXINTM0SGxvRXUa8941cgEtNI4rjV/dl8=",
+        "lastModified": 1798306486,
+        "narHash": "sha256-xbN2pUmso5piWvx3B/AIF1blTq5U7d+r50PnZLnVB/8=",
         "owner": "phdenzel",
         "repo": "oskar",
-        "rev": "46427217ddef173a758adfbc1ac2a787246ae313",
+        "rev": "fa73a64d25b32d19197fe823ce09e2a37916decc",
         "type": "gitlab"
       },
       "original": {
