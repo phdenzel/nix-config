@@ -78,6 +78,7 @@ in {
       ./_configs/gpg/agent.nix
     ];
     programs.gpg.settings.default-key = lib.mkDefault "629FC7317EFB4935";
+    herdr-desktop.enable = false;
     services.syncthing = {
       guiCredentials = {
         username = "${userName}";
