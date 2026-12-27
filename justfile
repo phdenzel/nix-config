@@ -107,7 +107,7 @@ cache-push MACHINE:
 	nix path-info -r "$out" | xargs -P 32 -I{} sh -c \
 		'h=$(basename {} | cut -c1-32); curl -sfI -o /dev/null "https://cache.nixos.org/$h.narinfo" || echo {}' > "$missing"
 	echo "Uploading $(wc -l < "$missing") paths to ygdrasil"
-	xargs -a "$missing" nix copy --substitute-on-destination --to ssh-ng://ygdrasil.home
+	xargs -a "$missing" nix copy --no-check-sigs --substitute-on-destination --to ssh-ng://ygdrasil.home
 
 # Rebuild switch shorthand for darwin
 dbs MACHINE:

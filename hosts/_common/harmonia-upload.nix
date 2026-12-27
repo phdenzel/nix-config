@@ -10,7 +10,7 @@
     export IFS=' '
     export PATH=${pkgs.openssh}/bin:$PATH
     [ -n "$OUT_PATHS" ] || exit 0
-    ${pkgs.coreutils}/bin/timeout 900 ${config.nix.package}/bin/nix copy --substitute-on-destination \
+    ${pkgs.coreutils}/bin/timeout 900 ${config.nix.package}/bin/nix copy --no-check-sigs --substitute-on-destination \
       --to "ssh-ng://nix-ssh@ygdrasil.home?ssh-key=${uploadKey}" \
       $OUT_PATHS || echo "harmonia-upload: failed to upload $OUT_PATHS" >&2
     exit 0
