@@ -35,5 +35,32 @@ in {
     };
 
     home.packages = [herdr-core] ++ lib.optional config.herdr-desktop.enable herdr-desktop;
+
+    xdg.configFile."herdr-app/themes/${config.colorScheme.slug}.json" = lib.mkIf config.herdr-desktop.enable {
+      text = builtins.toJSON (with config.colorScheme.palette; {
+        background = "#${base}";
+        foreground = "#${text}";
+        selection = "#${overlay1}";
+        cursor = "#${blue}";
+        ansi = map (c: "#${c}") [
+          base
+          red
+          green
+          yellow
+          blue
+          pink
+          teal
+          subtext0
+          surface1
+          ruby
+          viridis
+          sand
+          indigo
+          magenta
+          cyan
+          white
+        ];
+      });
+    };
   };
 }
