@@ -97,6 +97,18 @@ rbb MACHINE:
 # Rebuild switch shorthand; with TARGET, build locally and deploy to root@TARGET over SSH
 rbs MACHINE TARGET="":
     {{ if TARGET == "" { "sudo nixos-rebuild switch --show-trace --flake .#" + MACHINE } else { "nixos-rebuild switch --show-trace --flake .#" + MACHINE + " --target-host root@" + TARGET } }}
+# Upload the parts of MACHINE's system that cache.nixos.org lacks to the harmonia cache
+cache-push MACHINE:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	out=$(nix build --no-link --print-out-paths ".#nixosConfigurations.{{MACHINE}}.config.system.build.toplevel")
+	missing=$(mktemp)
+	trap 'rm -f "$missing"' EXIT
+	nix path-info -r "$out" | xargs -P 32 -I{} sh -c \
+		'h=$(basename {} | cut -c1-32); curl -sfI -o /dev/null "https://cache.nixos.org/$h.narinfo" || echo {}' > "$missing"
+	echo "Uploading $(wc -l < "$missing") paths to ygdrasil"
+	xargs -a "$missing" nix copy --substitute-on-destination --to ssh-ng://ygdrasil.home
+
 # Rebuild switch shorthand for darwin
 dbs MACHINE:
 	sudo darwin-rebuild switch --flake .#{{MACHINE}}
