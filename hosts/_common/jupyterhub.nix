@@ -13,6 +13,7 @@ in {
     jupyterhub.extraConfig = ''
       c.Authenticator.allow_all = True
       c.PAMAuthenticator.admin_groups = {'wheel'}
+      c.JupyterHub.upgrade_db = True
     '';
     jupyterhub.jupyterhubEnv = pkgs.python313.withPackages (p:
       with p; [
