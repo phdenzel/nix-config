@@ -36,7 +36,6 @@
       ../_common/ghostty
       ../_common/git
       ../_common/herdr
-      ../_common/hermes-agent
       ../_common/ollama-models
       ../_common/opencode
       ../_common/pi-coding-agent
@@ -61,6 +60,7 @@
       ./_configs/mail
       ../_common/gnome
       ../_common/gtk
+      ../_common/hermes-agent # darwin installs it via Homebrew
       ../_common/hyprland
       ../_common/kde
       ../_common/qt
