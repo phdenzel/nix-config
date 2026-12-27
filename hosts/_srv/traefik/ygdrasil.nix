@@ -45,6 +45,10 @@
       port = config.services.mealie.port;
     }
     {
+      hostname = "harmonia";
+      port = 5000;
+    }
+    {
       hostname = "glances.heimdall";
       service = "glances-heimdall";
       ip = "192.168.178.64";

@@ -44,6 +44,7 @@ in {
     # ../_srv/home-assistant.nix # home assistant service
     ../_srv/vikunja.nix # ToDo management service
     ../_srv/mealie.nix # recipe service
+    ../_srv/harmonia.nix # nix binary cache
     ../../modules # Internationalization configs
     inputs.hardware.nixosModules.common-cpu-amd-zenpower
     inputs.hardware.nixosModules.common-gpu-amd

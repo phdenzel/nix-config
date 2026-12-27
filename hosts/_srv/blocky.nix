@@ -58,6 +58,7 @@
           "forgejo.home" = "192.168.178.42";  # 3022
           "vikunja.home" = "192.168.178.42";  # 3456
           "mealie.home" = "192.168.178.42";  # 9000
+          "harmonia.home" = "192.168.178.42";  # 5000
           "opencloud.home" = "192.168.178.42";
           "immich.home" = "192.168.178.42";  # 2283
           "headscale.denzels.ch" = "192.168.178.64";
