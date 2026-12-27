@@ -11,6 +11,14 @@
     else pkg;
   herdr-core = withZig pkgs.herdr-core;
   herdr-desktop = withZig (pkgs.herdr-desktop.override {inherit herdr-core;});
+  desktopKeys = {
+    global = {
+      "ctrl-shift-w" = "mod.open:picker";
+      "ctrl-shift-j" = "space.next";
+      "ctrl-shift-k" = "space.prev";
+    };
+  };
+  desktopKeysPath = "${config.xdg.configHome}/herdr-app/keys.json";
 in {
   options.herdr-desktop = {
     enable = lib.mkEnableOption "the Herdr desktop app (needs a graphical session)" // {default = true;};
@@ -62,5 +70,25 @@ in {
         ];
       });
     };
+
+    # Herdr writes the full default keys.json on its first start; a file holding
+    # only these overrides would lose every other shortcut, so merge into an
+    # existing one only.
+    home.activation.herdrDesktopKeys = lib.mkIf (config.herdr-desktop.enable && pkgs.stdenv.hostPlatform.isLinux) (
+      lib.hm.dag.entryAfter ["linkGeneration"] ''
+        if [[ -e ${lib.escapeShellArg desktopKeysPath} ]]; then
+          ${lib.hm.generators.mkImpureConfigMerger {
+          inherit pkgs;
+          format = "json";
+          empty = "{}";
+          jqOperation = "$dynamic * $static";
+          path = desktopKeysPath;
+          staticSettings = (pkgs.formats.json {}).generate "herdr-app-keys.json" desktopKeys;
+        }}
+        else
+          echo "herdr-app keys.json not found; start Herdr once and switch again to apply the key overrides"
+        fi
+      ''
+    );
   };
 }
