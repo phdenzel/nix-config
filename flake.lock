@@ -1047,14 +1047,14 @@
         ]
       },
       "locked": {
-        "lastModified": 1795180010,
-        "narHash": "sha256-+205SWInPUGZPiR44xxvfy5xsHSaCRFfNCf2ppFSLqY=",
+        "lastModified": 1798360785,
+        "narHash": "sha256-I1z6OTJxacxI/6w7UKwQfJFDs+RIOPpuF/l/JHb3wXg=",
         "type": "tarball",
-        "url": "https://gitlab.com/phdenzel/ska-low-tmdata/-/archive/d6d3b341c8ab78f787620fd8bd70be8963732b8f/ska-low-tmdata-d6d3b341c8ab78f787620fd8bd70be8963732b8f.tar.gz"
+        "url": "https://gitlab.com/phdenzel/ska-low-tmdata/-/archive/d859e7a824f0e997ad3b4e16445ff73558a1d797/ska-low-tmdata-d859e7a824f0e997ad3b4e16445ff73558a1d797.tar.gz"
       },
       "original": {
         "type": "tarball",
-        "url": "https://gitlab.com/phdenzel/ska-low-tmdata/-/archive/d6d3b341c8ab78f787620fd8bd70be8963732b8f/ska-low-tmdata-d6d3b341c8ab78f787620fd8bd70be8963732b8f.tar.gz"
+        "url": "https://gitlab.com/phdenzel/ska-low-tmdata/-/archive/d859e7a824f0e997ad3b4e16445ff73558a1d797/ska-low-tmdata-d859e7a824f0e997ad3b4e16445ff73558a1d797.tar.gz"
       }
     },
     "ska-ost-array-config": {
@@ -1067,11 +1067,11 @@
         "ska-sdp-func-python": "ska-sdp-func-python"
       },
       "locked": {
-        "lastModified": 1798321922,
-        "narHash": "sha256-VuY+3WymstCE0xv3VVBUsU4kaDCt1/vDmTdwix43cDI=",
+        "lastModified": 1798362131,
+        "narHash": "sha256-bRuGE/oa7lqZj7rViI72xZlR0G8cQmOMl/q2TRzqOiI=",
         "owner": "phdenzel",
         "repo": "ska-ost-array-config",
-        "rev": "1d2f73a3c49bad2755ed457beb1f57a664c0bc5a",
+        "rev": "94cadc59acbbd69ee217ae1855c2a8c90baf2a71",
         "type": "gitlab"
       },
       "original": {
@@ -1098,11 +1098,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795174092,
-        "narHash": "sha256-4Y1Hil3CeO1GwL3I9K78ORkqgZj24tQgp+wzsrtPqVY=",
+        "lastModified": 1798360782,
+        "narHash": "sha256-XaQuLLdQ7GK1LpNbrqzwmkHRf98ERkd157HK7nQ/mws=",
         "ref": "refs/heads/main",
-        "rev": "e001fb0c0d834a12d1705fab43975ead1ab68245",
-        "revCount": 3073,
+        "rev": "9855b5a31d1c134d96ae8aea907729469d2216c6",
+        "revCount": 3141,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-schemas.git"
       },
@@ -1126,10 +1126,10 @@
         "ska-telmodel": "ska-telmodel"
       },
       "locked": {
-        "lastModified": 1795203685,
-        "narHash": "sha256-lPHLpNsGD8wJykZYbjIbnQud61mvcykaGRr/mzy5/1o=",
+        "lastModified": 1798360861,
+        "narHash": "sha256-sXe98DKqmnv8LhpG6llihX+2rJAK/y7ET/UxZNDmoCM=",
         "ref": "refs/heads/main",
-        "rev": "2da5b222244c4c232ff992bb085f8e50229ba906",
+        "rev": "bfe8884a3a01e4d0f020841992a15a046ec98bbc",
         "shallow": true,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-sdp-datamodels.git"
@@ -1187,11 +1187,11 @@
         "ska-sdp-func": "ska-sdp-func_2"
       },
       "locked": {
-        "lastModified": 1798306737,
-        "narHash": "sha256-UdpDjOyo3h1rGdvUYr82bKCcJc2lzib8HPz4WVLIZwM=",
+        "lastModified": 1798361759,
+        "narHash": "sha256-SS4BbvOzyFfY2BGXpUYTLm74V1WIS0L8fIMOFpH9Z7Y=",
         "ref": "refs/heads/main",
-        "rev": "53b1c3e89a037f4692d108781762a8e22f660abe",
-        "revCount": 756,
+        "rev": "56e82c32bb540a64f4ad3f79153cae825b610721",
+        "revCount": 758,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-sdp-func-python.git"
       },
@@ -1214,10 +1214,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1795180010,
-        "narHash": "sha256-1McYvVcpSiugZns/L8neW5Oe1neDn2mKg6WG3g6M5Gw=",
+        "lastModified": 1798360787,
+        "narHash": "sha256-+v5Z8t+VjqGBUcg/JjbPRfqie22mC9FLlkbLZi6n0tA=",
         "ref": "refs/heads/main",
-        "rev": "3a1c1aada5bdbe70495aabf261ecf8736258e757",
+        "rev": "ceece9496e24f2142b79ce3ba5a0805fad0ba845",
         "shallow": true,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-sdp-func.git"
@@ -1246,11 +1246,11 @@
         "ska-telmodel-client": "ska-telmodel-client"
       },
       "locked": {
-        "lastModified": 1795196425,
-        "narHash": "sha256-oBCesm+3kmPfuFMO0rY6Lo76cJRdXzHg25TU5rnzzN8=",
+        "lastModified": 1798360848,
+        "narHash": "sha256-gz69QxR9Owk3VIaNmNgDWzB8MyJh3fZkIWP3bvOoUw8=",
         "ref": "refs/heads/master",
-        "rev": "85c18667e16eef5a43c58a411a4f9ecfa2f5c298",
-        "revCount": 2768,
+        "rev": "ea78106b609c38fd4bd0c689b479ab5bccfa4052",
+        "revCount": 2769,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-telmodel.git"
       },
@@ -1284,11 +1284,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795184736,
-        "narHash": "sha256-GD89hge/3hx8+PLdSnVsEa4UHnsT6DarX5bkkXEAb9k=",
+        "lastModified": 1798360828,
+        "narHash": "sha256-tv6EKXd9tzE3fQxnXPk57rPlLvfIs5eQj8EA5joeyJU=",
         "ref": "refs/heads/main",
-        "rev": "b129074d37dfc2eb806eb58d318260279af831fb",
-        "revCount": 2693,
+        "rev": "bf2b5613322b8d3394b0903712bb1c0105a958d7",
+        "revCount": 2714,
         "type": "git",
         "url": "https://gitlab.com/phdenzel/ska-telmodel-client.git"
       },
