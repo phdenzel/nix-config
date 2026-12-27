@@ -30,6 +30,7 @@ in {
     ../_common/cuda.nix # NVIDIA CUDA toolkit
     ../_common/rocm.nix # AMD ROCm runtime
     ../_common/nix-ld.nix # loader for non-Nix binaries
+    ../_common/harmonia-upload.nix # upload local builds to the binary cache
     ../_common/jupyterhub.nix # computing tool collection
     ../_common/ollama.nix # local LLM services
     ../_common/comfyui.nix # comfyUI image generation tool
