@@ -5,7 +5,11 @@
   config,
   ...
 }: let
-  jlabEnv = import ./jupyterlab-env.nix {inherit pkgs inputs;};
+  # The stable pin builds from cache; unstable fails geos/backrefs/fakeredis tests on darwin.
+  jlabEnv = import ./jupyterlab-env.nix {
+    pkgs = pkgs.stable.extend inputs.oskar.overlays.default;
+    inherit inputs;
+  };
   port = "8000";
   userName = "phdenzel";
   homeDir = "/Users/${userName}";
