@@ -92,8 +92,6 @@ in {
   # Hardware customization
   services.power-profiles-daemon.enable = true;
   nixpkgs.config.rocmSupport = true;
-  # Radeon 8060S (Strix Halo)
-  nixpkgs.config.rocmTargets = ["gfx1151"];
   services.ollama.package = lib.mkForce pkgs.ollama-rocm;
   services.comfyui.dataDir = "/scratch/data/comfyUI";
   # ComfyUI's pytorch attention produces garbled images on gfx1151 (ROCm 7.2, torch 2.14)
