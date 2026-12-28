@@ -4,7 +4,7 @@
       #phinix:    workstation
       #sol:       AMD AI NUC
       #asahi:     macOS laptop
-      #fenrix:    lenovo laptop
+      #fenrix:    HP ZBook Ultra laptop
       #ygdrasil:  NAS server
       #durathror: kubernetes cluster node
       #dvalar:    kubernetes cluster node

@@ -21,9 +21,9 @@
   };
   wayland.windowManager.hyprland.settings.monitor = {
     output = "eDP-1";
-    mode = "1920x1080@60.0";
+    mode = "preferred";
     position = "0x0";
-    scale = 1;
+    scale = "auto";
   };
   stylix = {
     image = inputs.phd-wallpapers + "/gate_4k.png";

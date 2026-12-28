@@ -25,6 +25,7 @@ test-disko MACHINE:
 # Step 1 for fresh install:
 # Run the disko configuration (formatting and mounting) for specified machine.
 disko MACHINE:
+    [ -f /tmp/initrd.key ] || (umask 077 && head -c 512 /dev/random > /tmp/initrd.key)
     sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko -- --mode destroy,format,mount --yes-wipe-all-disks ./hosts/{{MACHINE}}/disk-config.nix
 
 # Print a new hardware-configuration.nix file
@@ -40,6 +41,10 @@ send-age-keys TARGET_HOST:
 send-ssh-keys TARGET_HOST KEYFILE="iso_id_ed25519":
 	rsync -ahvL --mkpath ~/.ssh/{{KEYFILE}} ~/.ssh/{{KEYFILE}}.pub root@{{TARGET_HOST}}:/root/.ssh/
 	ssh root@{{TARGET_HOST}} "chmod 700 /root/.ssh && chmod 600 /root/.ssh/{{KEYFILE}} && chmod 644 /root/.ssh/{{KEYFILE}}.pub && ssh-keyscan github.com >> /root/.ssh/known_hosts && printf 'Host github.com\n  IdentityFile /root/.ssh/{{KEYFILE}}\n  IdentitiesOnly yes\n' > /root/.ssh/config && chmod 600 /root/.ssh/config"
+
+# Copy a pre-generated SSH host key to a booted ISO session
+send-host-key TARGET_HOST KEYFILE:
+	scp {{KEYFILE}} {{KEYFILE}}.pub root@{{TARGET_HOST}}:/root/
 
 # Step 2 for fresh install:
 # Generate hardware configuration, optionally install flake dependecies, and install NixOS
@@ -57,6 +62,15 @@ install MACHINE:
 		sudo cp -r /root/.config/sops/. /mnt/root/.config/sops/
 		sudo chmod 700 /mnt/root/.config/sops
 		sudo chmod 600 /mnt/root/.config/sops/age/keys.txt
+	fi
+	if sudo test -f /root/ssh_host_ed25519_key; then
+	    sudo install -d -m 755 /mnt/etc/ssh
+	    sudo install -m 600 /root/ssh_host_ed25519_key /mnt/etc/ssh/
+	    sudo install -m 644 /root/ssh_host_ed25519_key.pub /mnt/etc/ssh/
+	fi
+	if sudo test -f /tmp/initrd.key; then
+	    sudo install -d -m 700 /mnt/etc/secrets
+	    sudo install -m 600 /tmp/initrd.key /mnt/etc/secrets/initrd.key
 	fi
 	if [ -d "/home/nixos/nix-config" ]; then
 	    sudo nixos-install --flake /mnt/root/nix-config#{{MACHINE}}

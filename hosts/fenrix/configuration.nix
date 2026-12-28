@@ -1,6 +1,7 @@
 # NixOS configuration file for fenrix
 {
   pkgs,
+  lib,
   config,
   inputs,
   ...
@@ -28,33 +29,44 @@ in {
     ../_common/rocm.nix # AMD ROCm runtime
     ../_common/nix-ld.nix # loader for non-Nix binaries
     ../_common/jupyterhub.nix # computing tool collection
+    ../_common/ollama.nix # local LLM services
+    ../_common/comfyui.nix # comfyUI image generation tool
     ../_common/containerization.nix # podman and oci utils
     ../_common/virtualization.nix # podman as virtualization agent
     ../_common/graphical.nix # graphical applications
     ../_common/comm.nix # communication apps
     ../_common/tx-rx.nix # transmission / reception
+    ../_common/mux.nix # muxing tool collection
+    ../_common/games.nix # Gaming utils
     ../_common/texlive.nix # full TeXLive package
-    ../_common/vpn-zhaw.nix # VPN for work
+    ../_common/zhaw.nix # Wi-Fi and VPN for work
+    ../_common/borg.nix # monthly borg backup to ygdrasil
     ../_common/tailscale.nix # VPN for home (headscale)
     ../_srv/glances.nix  # for homepage-dashboard
     ../_srv/traefik  # local reverse proxy
     ../../modules # Internationalization configs
-    inputs.hardware.nixosModules.lenovo-thinkpad-t14s
-    inputs.hardware.nixosModules.common-cpu-intel
+    inputs.hardware.nixosModules.common-cpu-amd
+    inputs.hardware.nixosModules.common-cpu-amd-pstate
+    inputs.hardware.nixosModules.common-gpu-amd
     inputs.hardware.nixosModules.common-pc-laptop-ssd
   ];
 
   boot = {
     # Kernel
     kernelPackages = pkgs.linuxPackages_latest;
-    kernelParams = ["mem_sleep_default=deep"];
+    kernelParams = ["ttm.pages_limit=25165824"]; # 96 GiB of unified memory for the GPU
     # Bootloader
     #loader.systemd-boot.enable = true;
     #loader.systemd-boot.editor = false;
     loader.efi.canTouchEfiVariables = true;
+    loader.efi.efiSysMountPoint = "/boot/efi";
     loader.grub.enable = true;
     loader.grub.efiSupport = true;
     loader.grub.devices = ["nodev"];
+    loader.grub.enableCryptodisk = true;
+    # Unlock LUKS in the initrd with a key file, GRUB has already asked for the passphrase
+    initrd.secrets."/initrd.key" = "/etc/secrets/initrd.key";
+    initrd.luks.devices.crypted.keyFile = "/initrd.key";
     supportedFilesystems = ["nfs"];
     # /tmp as tmpfs
     tmp = {
@@ -66,6 +78,21 @@ in {
     # plymouth.enable = mkDefault true;
   };
 
+  # The initrds in /boot contain the LUKS key file
+  systemd.tmpfiles.rules = ["z /boot 0700 root root -"];
+
+  # Hardware customization
+  nixpkgs.config.rocmSupport = true;
+  services.ollama.package = lib.mkForce pkgs.ollama-rocm;
+  services.comfyui.dataDir = "/scratch/data/comfyUI";
+  # ComfyUI's pytorch attention produces garbled images on gfx1151 (ROCm 7.2, torch 2.14)
+  services.comfyui.extraArgs = ["--use-split-cross-attention"];
+  nix.settings = {
+    max-jobs = 4;
+    cores = 8;
+  };
+  services.earlyoom.freeSwapThreshold = lib.mkForce 100;
+
   # Suspend settings
   powerManagement.enable = true;
   services.power-profiles-daemon.enable = true;
@@ -75,7 +102,7 @@ in {
   };
   services.logind = {
     settings.Login = {
-      HandleLidSwitch = "suspend-then-hibernate";
+      HandleLidSwitch = "suspend";
       HandlePowerKey = "hibernate";
       HandlePowerKeyLongPress = "poweroff";
     };
@@ -105,11 +132,11 @@ in {
   networking = {
     hostName = "${hostName}";
     hostId = "42b816d1";
-    wireless.enable = true;  # wireless via wpa_supplicant.
     networkmanager.enable = true;
     enableIPv6 = false;
   };
   systemd.services.NetworkManager-wait-online.enable = false;
+  zhaw.hostName = "clt-mob-t-8422";
 
   # Local networking
   services.avahi = {
@@ -121,18 +148,24 @@ in {
 
   # Bluetooth
   hardware.bluetooth.enable = true;
-  
+
   # System-wide packages
   environment.defaultPackages = [];
   environment.systemPackages = with pkgs; [
+    btop-rocm
+    clinfo
     exfat
     exfatprogs
     gparted
     jabref
+    lact
+    libva-utils
     lm_sensors
     networkmanagerapplet
     pavucontrol
     podman-desktop
+    rocmPackages.rocm-smi
+    rocmPackages.rocminfo
     udiskie
     usbutils
   ];
@@ -161,5 +194,5 @@ in {
     udisks2.enable = true;
   };
 
-  system.stateVersion = "24.11";
+  system.stateVersion = "27.05";
 }

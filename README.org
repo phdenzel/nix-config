@@ -13,7 +13,7 @@ not, inspect the ~justfile~ and run the underlying commands directly.
 |------------+--------------------------------------+----------------|
 | ~phinix~   | Workstation                          | x86_64-linux   |
 | ~sol~      | AMD AI NUC                           | x86_64-linux   |
-| ~fenrix~   | Lenovo laptop                        | x86_64-linux   |
+| ~fenrix~   | HP ZBook Ultra G1a laptop            | x86_64-linux   |
 | ~asahi~    | macOS laptop (nix-darwin)            | aarch64-darwin |
 | ~ygdrasil~ | NAS and self-hosted services         | x86_64-linux   |
 | ~heimdall~ | Raspberry Pi (DNS, proxy, headscale) | aarch64-linux  |
@@ -110,6 +110,15 @@ flake inputs (e.g. ~phd-wallpapers~) during install:
   just send-ssh-keys <target-ip>
 #+end_src
  
+
+Optionally, push a pre-generated SSH host key, so that sops secrets
+decrypt on the first boot. Its AGE key (~ssh-to-age < <keyfile>.pub~)
+must be in ~.sops.yaml~ and the secrets re-encrypted before the ISO is
+built; ~just host-age-key~ is then not needed after the install:
+#+begin_src bash
+  just send-host-key <target-ip> <path-to>/ssh_host_ed25519_key
+#+end_src
+
 
 **** Run the installer
  
