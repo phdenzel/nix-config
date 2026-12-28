@@ -26,6 +26,7 @@ in {
     # ../_srv/ollama.nix # local LLM services
     ../_srv/dashboards.nix # server dashboards (homepage-dashboard, glances, ...)
     # ../_srv/admin.nix # monitoring (cockpit, uptime-kuma, gotify, ...)
+    ../_srv/borg.nix # backup repositories
     ../_srv/traefik # server proxy services
     ../_srv/traefik/ygdrasil.nix
     ../_srv/blocky.nix # DNS server (secondary)
@@ -119,9 +120,9 @@ in {
     serviceConfig.Type = "oneshot";
     script = ''
       for dir in /data/backups/*/; do
-        find "$dir" \( ! -user phdenzel -o ! -group media \) -exec chown -h phdenzel:media {} +
-        find "$dir" -type d ! -perm 02770 -exec chmod 02770 {} +
-        find "$dir" -type f ! -perm 0660 -exec chmod 0660 {} +
+        find "$dir" -user borg -prune -o \( ! -user phdenzel -o ! -group media \) -exec chown -h phdenzel:media {} +
+        find "$dir" -user borg -prune -o -type d ! -perm 02770 -exec chmod 02770 {} +
+        find "$dir" -user borg -prune -o -type f ! -perm 0660 -exec chmod 0660 {} +
       done;
     '';
   };
