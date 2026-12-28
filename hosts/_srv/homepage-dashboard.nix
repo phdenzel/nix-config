@@ -305,7 +305,7 @@ in {
               href = mkProxyUrl "glances.ygdrasil";
               siteMonitor = mkProxyUrl "glances.ygdrasil";
               widget = {
-                version = 4;
+                version = 5;
                 type = "glances";
                 url = mkProxyUrl "glances.ygdrasil";
                 metric = "info";
@@ -320,7 +320,7 @@ in {
               href = mkProxyUrl "glances.heimdall";
               siteMonitor = mkProxyUrl "glances.heimdall";
               widget = {
-                version = 4;
+                version = 5;
                 type = "glances";
                 url = mkProxyUrl "glances.heimdall";
                 metric = "info";
@@ -335,7 +335,7 @@ in {
               href = mkProxyUrl "glances.phinix";
               siteMonitor = mkProxyUrl "glances.phinix";
               widget = {
-                version = 4;
+                version = 5;
                 type = "glances";
                 url = mkProxyUrl "glances.phinix";
                 metric = "info";
@@ -350,7 +350,7 @@ in {
               href = mkProxyUrl "glances.sol";
               siteMonitor = mkProxyUrl "glances.sol";
               widget = {
-                version = 4;
+                version = 5;
                 type = "glances";
                 url = mkProxyUrl "glances.sol";
                 metric = "info";
