@@ -764,11 +764,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1781462885,
-        "narHash": "sha256-/pp8+S89SpykDWY/IIlBl0kLeAe1wVcVLzaaJdZEeVo=",
+        "lastModified": 1798474675,
+        "narHash": "sha256-1/QAhY6e7sm32/5JLtANPg+qI3blxsul8/mNHV8D5pc=",
         "ref": "refs/heads/master",
-        "rev": "1077f80244d01ee4914d3ffb3d345ce4bebf54a2",
-        "revCount": 254,
+        "rev": "59448ac7e0af0446ed635f07497d3da332263fac",
+        "revCount": 255,
         "type": "git",
         "url": "https://github.com/phdenzel/openconnect-sso"
       },
