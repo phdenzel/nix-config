@@ -23,17 +23,17 @@
     output = "eDP-1";
     mode = "preferred";
     position = "0x0";
-    scale = "auto";
+    scale = 1.5;
   };
   programs.waybar = {
     settings.mainBar = {
       height = lib.mkForce 24;
-      tray.icon-size = lib.mkForce 14;
-      "wlr/taskbar".icon-size = lib.mkForce 14;
+      tray.icon-size = lib.mkForce 16;
+      "wlr/taskbar".icon-size = lib.mkForce 16;
     };
     style = lib.mkAfter ''
-      * { font-size: 12px; }
-      tooltip label { font-size: 11px; }
+      * { font-size: 14px; }
+      tooltip label { font-size: 12px; }
       #custom-nixos { font-size: 20px; padding: 0px 18px 0px 8px; }
       #custom-lock, #custom-suspend, #custom-logout, #custom-reboot, #custom-turnoff { font-size: 14px; padding: 0px 6px; }
       #idle_inhibitor { font-size: 18px; padding: 0px 8px 0px 18px; }
