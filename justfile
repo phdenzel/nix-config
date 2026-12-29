@@ -135,3 +135,62 @@ gc:
 
 gcn DAYS:
 	sudo nix-collect-garbage --delete-older-than {{DAYS}}d
+
+# Erase the USB stick labelled LABEL (FilesBkp|MusicBkp|PicturesBkp), reformat it as ext4 and create an empty, unencrypted borg repository
+usb-init LABEL:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	case "{{LABEL}}" in FilesBkp|MusicBkp|PicturesBkp) ;; *) echo "unknown stick: {{LABEL}}" >&2; exit 1 ;; esac
+	dev=$(readlink -e "/dev/disk/by-label/{{LABEL}}")
+	disk=$(lsblk -dno PKNAME "$dev")
+	[ "$(lsblk -dno TRAN "/dev/$disk")" = usb ] || { echo "$dev is not on a USB device" >&2; exit 1; }
+	lsblk -o NAME,SIZE,FSTYPE,LABEL,MODEL,FSUSED,MOUNTPOINT "/dev/$disk"
+	read -rp "Everything on $dev will be erased. Type {{LABEL}} to continue: " answer
+	[ "$answer" = "{{LABEL}}" ] || { echo "aborted"; exit 1; }
+	mkfs=$(nix shell --inputs-from . nixpkgs#e2fsprogs -c which mkfs.ext4)
+	if findmnt "$dev" >/dev/null; then udisksctl unmount -b "$dev"; fi
+	sudo "$mkfs" -F -m 0 -T largefile -L "{{LABEL}}" -E "root_owner=$(id -u):$(id -g)" "$dev"
+	sudo udevadm settle
+	findmnt "$dev" >/dev/null || udisksctl mount -b "$dev"
+	repo="$(findmnt -nro TARGET "$dev")/borg"
+	nix shell --inputs-from . nixpkgs#borgbackup -c borg init --encryption none "$repo"
+	nix shell --inputs-from . nixpkgs#borgbackup -c borg config "$repo" additional_free_space 1G
+
+# Back up to the USB stick labelled LABEL: FilesBkp (home without media), MusicBkp (~/Music/Library) or PicturesBkp (~/Pictures)
+usb-backup LABEL:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	exclude=()
+	case "{{LABEL}}" in
+		FilesBkp)
+			src="$HOME"
+			for path in \
+				Music Pictures Videos \
+				.cache .venvs .gvfs .npm .rustup .cargo/registry \
+				.local/share/Steam .local/share/Trash .local/share/baloo .local/share/containers
+			do
+				exclude+=(--exclude "pp:$HOME/$path")
+			done
+			exclude+=(--exclude-if-present pyvenv.cfg --exclude "*/node_modules" --exclude "*/__pycache__" --exclude "*/.Trash-*") ;;
+		MusicBkp) src="$HOME/Music/Library" ;;
+		PicturesBkp) src="$HOME/Pictures" ;;
+		*) echo "unknown stick: {{LABEL}}" >&2; exit 1 ;;
+	esac
+	dev=$(readlink -e "/dev/disk/by-label/{{LABEL}}")
+	findmnt "$dev" >/dev/null || udisksctl mount -b "$dev"
+	export BORG_REPO="$(findmnt -nro TARGET "$dev")/borg"
+	export BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK=yes
+	borg() { nix shell --inputs-from . nixpkgs#borgbackup -c borg "$@"; }
+	borg create --stats --progress --one-file-system --exclude-caches --compression auto,zstd \
+		"${exclude[@]}" "::{hostname}-{now:%Y-%m-%dT%H:%M:%S}" "$src" || [ $? -eq 1 ]
+	borg prune --list --keep-monthly 12
+	borg compact
+
+# Verify all data in the borg repository on the USB stick labelled LABEL
+usb-check LABEL:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	dev=$(readlink -e "/dev/disk/by-label/{{LABEL}}")
+	findmnt "$dev" >/dev/null || udisksctl mount -b "$dev"
+	export BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK=yes
+	nix shell --inputs-from . nixpkgs#borgbackup -c borg check --verify-data --progress "$(findmnt -nro TARGET "$dev")/borg"
