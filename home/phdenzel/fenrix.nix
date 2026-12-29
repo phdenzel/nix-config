@@ -25,6 +25,23 @@
     position = "0x0";
     scale = "auto";
   };
+  programs.waybar = {
+    settings.mainBar = {
+      height = lib.mkForce 24;
+      tray.icon-size = lib.mkForce 14;
+      "wlr/taskbar".icon-size = lib.mkForce 14;
+    };
+    style = lib.mkAfter ''
+      * { font-size: 12px; }
+      tooltip label { font-size: 11px; }
+      #custom-nixos { font-size: 20px; padding: 0px 18px 0px 8px; }
+      #custom-lock, #custom-suspend, #custom-logout, #custom-reboot, #custom-turnoff { font-size: 14px; padding: 0px 6px; }
+      #idle_inhibitor { font-size: 18px; padding: 0px 8px 0px 18px; }
+      #custom-apps, #custom-clipboard, #mpris, #cpu, #custom-amd, #memory, #disk, #power-profiles-daemon, #network, #bluetooth, #battery, #wireplumber, #custom-hyprsunset-temp, #custom-hyprsunset-gamma, #custom-notification { min-width: 22px; padding: 4px 7px; }
+      #workspaces { padding: 4px; }
+      #workspaces button.active { min-width: 22px; }
+    '';
+  };
   stylix = {
     image = inputs.phd-wallpapers + "/gate_4k.png";
     imageScalingMode = "fill";

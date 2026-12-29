@@ -1,4 +1,4 @@
-{pkgs, config, lib, ...}: let
+{pkgs, config, ...}: let
   uwsmRun = program: "uwsm app -- ${program}";
   palette = config.colorScheme.palette;
   baseColor = palette.crust;
@@ -11,7 +11,7 @@ in {
   programs.waybar = {
     enable = true;
     systemd.enable = false;
-    settings = lib.mkDefault [{
+    settings.mainBar = {
       # General
       layer = "top";
       height = 32;
@@ -398,7 +398,7 @@ in {
         on-click-middle = "close";
         tooltip-format = "{title}";
       };
-    }];
+    };
     style = ''
       /* General */
       * {
