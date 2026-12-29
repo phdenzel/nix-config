@@ -145,6 +145,7 @@ This command will:
 2. Generate ~hardware-configuration.nix~
 3. Copy the repository and AGE keys into ~/mnt/root/~
 4. Run ~nixos-install~
+5. Copy the AGE keys into the user's home, where home-manager needs them
 
 
 **** Register the new host with sops (post-install)

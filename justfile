@@ -73,13 +73,20 @@ install MACHINE:
 	    sudo install -m 600 /tmp/initrd.key /mnt/etc/secrets/initrd.key
 	fi
 	if [ -d "/home/nixos/nix-config" ]; then
-	    sudo nixos-install --flake /mnt/root/nix-config#{{MACHINE}}
+	    sudo nixos-install --flake /mnt/root/nix-config#{{MACHINE}} || exit 1
 	else
 	    if [ -f "/iso/local/etc/nixos/configuration.nix" ]; then
 		    sudo mkdir -p /mnt/etc/nixos
 			sudo cp /iso/local/etc/nixos/configuration.nix /mnt/etc/nixos/configuration.nix
 		fi
-		sudo nixos-install
+		sudo nixos-install || exit 1
+	fi
+	if sudo test -f /root/.config/sops/age/keys.txt && [ -d "/mnt/home/phdenzel" ]; then
+	    OWNER=$(stat -c %u /mnt/home/phdenzel)
+	    GROUP=$(stat -c %g /mnt/home/phdenzel)
+	    sudo install -d -o "$OWNER" -g "$GROUP" -m 755 /mnt/home/phdenzel/.config
+	    sudo install -d -o "$OWNER" -g "$GROUP" -m 700 /mnt/home/phdenzel/.config/sops /mnt/home/phdenzel/.config/sops/age
+	    sudo install -o "$OWNER" -g "$GROUP" -m 600 /root/.config/sops/age/keys.txt /mnt/home/phdenzel/.config/sops/age/
 	fi
 
 # Append a host age key to the .sops.yaml file
