@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  options,
   ...
 }:
 with lib; let
@@ -51,7 +52,12 @@ in {
     };
   };
 
-  config = mkIf cfg.enable {
+  config = mkIf cfg.enable (optionalAttrs (options ? systemd) {
+    # sops-nix creates missing parent directories owned by root
+    systemd.tmpfiles.rules =
+      map (dir: "d ${cfg.usersRoot}/${cfg.user}/${dir} 0700 ${cfg.user} ${config.users.users.${cfg.user}.group} -")
+      [".ssh" ".gnupg"];
+  } // {
     sops = {
       defaultSopsFile = cfg.secretsFileRoot + "/${cfg.user}/secrets.yaml";
 
@@ -105,5 +111,5 @@ in {
           cfg.genericKeys
         );
     };
-  };
+  });
 }

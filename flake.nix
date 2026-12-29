@@ -156,6 +156,7 @@
             home-manager.extraSpecialArgs = {inherit inputs system;};
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
+            home-manager.backupFileExtension = "old";
             home-manager.users.phdenzel = import ./home/phdenzel;
           }
         ];
