@@ -28,9 +28,9 @@ in {
     ls = "eza";
     exa = ls;
     sl = ls;
-    ll = "ls -glaF";
+    ll = "ls -gla --classify=auto";
     la = "ls -a";
-    l = "ls -F";
+    l = "ls --classify=auto";
     grep = "rg";
     e = "emacsclient -c -nw";
     eg = "emacsclient -c";
