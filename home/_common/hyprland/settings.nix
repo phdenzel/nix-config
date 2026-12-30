@@ -107,6 +107,10 @@ with config.colorScheme.palette; {
         sensitivity = 0.8;
       }
       {
+        name = "syna3133:00-06cb:cfe2-touchpad";
+        sensitivity = 0.7;
+      }
+      {
         name = "tpps/2-elan-trackpoint";
         sensitivity = 0.4;
       }
