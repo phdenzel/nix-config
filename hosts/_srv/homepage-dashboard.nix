@@ -390,29 +390,20 @@ in {
             ];
           }
           {
-            WandB = [
+            "Proton Mail" = [
               {
-                abbr = "W&B";
-                href = "https://wandb.ai/home";
-                icon = "https://raw.githubusercontent.com/wandb/assets/refs/heads/main/wandb-dots-logo.svg";
+                abbr = "PM";
+                href = "https://mail.proton.me";
+                icon = "sh-proton-mail";
               }
             ];
           }
           {
-            CSCS = [
+            "Proton Drive" = [
               {
-                abbr = "CSCS Account";
-                href = "https://account.cscs.ch/ump/app#/";
-                icon = "https://upload.wikimedia.org/wikipedia/commons/f/fe/Swiss_National_Supercomputing_Centre_logo.svg";
-              }
-            ];
-          }
-          {
-            "CSCS JLab" = [
-              {
-                abbr = "CSCS JLab";
-                href = "https://jupyter.cscs.ch/hub/spawn";
-                icon = "sh-jupyter";
+                abbr = "PD";
+                href = "https://drive.proton.me";
+                icon = "sh-proton-drive";
               }
             ];
           }
