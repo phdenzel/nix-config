@@ -359,6 +359,21 @@ in {
               };
             };
           }
+          {
+            fenrix = {
+              description = "phdenzel's laptop";
+              icon = "glances.png";
+              href = mkProxyUrl "glances.fenrix";
+              siteMonitor = mkProxyUrl "glances.fenrix";
+              widget = {
+                version = 5;
+                type = "glances";
+                url = mkProxyUrl "glances.fenrix";
+                metric = "info";
+                refreshInterval = 5000;
+              };
+            };
+          }
         ];
       }
     ];
