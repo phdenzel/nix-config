@@ -1,0 +1,124 @@
+diff -urN a/src/widgets/glances/metrics/info.jsx b/src/widgets/glances/metrics/info.jsx
+--- a/src/widgets/glances/metrics/info.jsx	2026-12-31 10:45:45.023255994 +0100
++++ b/src/widgets/glances/metrics/info.jsx	2026-12-31 10:45:45.085257159 +0100
+@@ -70,6 +70,27 @@
+   );
+ }
+ 
++function Offline({ name, system, chart }) {
++  const { t } = useTranslation();
++
++  return (
++    <Container chart={chart}>
++      {chart && (
++        <div className="bg-linear-to-br from-theme-500/30 via-theme-600/20 to-theme-700/10 absolute -top-20 -left-2 -right-2 -bottom-2" />
++      )}
++      <Block position="bottom-3 left-2">
++        {chart && system?.linux_distro && <div className="text-xs opacity-50">{system.linux_distro}</div>}
++        {chart && system?.os_version && <div className="text-xs opacity-50">{system.os_version}</div>}
++        <div className="text-xs opacity-75">{system?.hostname ?? name}</div>
++      </Block>
++      <Block position="bottom-3 right-2">
++        <div className="text-xs opacity-75">{t("headscale.offline")}</div>
++      </Block>
++    </Container>
++  );
++}
++
++const offlineCodes = ["EHOSTUNREACH", "EHOSTDOWN", "ENETUNREACH", "ETIMEDOUT"];
+ const defaultInterval = 1000;
+ const defaultSystemInterval = 30000; // This data (OS, hostname, distribution) is usually super stable.
+ 
+@@ -86,6 +107,10 @@
+     refreshInterval: defaultSystemInterval,
+   });
+ 
++  if (offlineCodes.includes(quicklookData?.error?.rawError?.code)) {
++    return <Offline name={service.name} system={systemData?.lastSystem ?? systemData} chart={chart} />;
++  }
++
+   if (quicklookError || (quicklookData && quicklookData.error)) {
+     const qlError = quicklookError || quicklookData.error;
+     return <Container error={qlError} widget={widget} />;
+diff -urN a/src/widgets/glances/proxy.js b/src/widgets/glances/proxy.js
+--- a/src/widgets/glances/proxy.js	1970-01-01 01:00:00.000000000 +0100
++++ b/src/widgets/glances/proxy.js	2026-12-31 10:45:45.062538970 +0100
+@@ -0,0 +1,57 @@
++import { mkdir, readFile, writeFile } from "node:fs/promises";
++import path from "node:path";
++
++import createLogger from "utils/logger";
++import { asJson } from "utils/proxy/api-helpers";
++import credentialedProxyHandler from "utils/proxy/handlers/credentialed";
++
++const logger = createLogger("glancesProxyHandler");
++const stateDir = path.join(process.env.STATE_DIRECTORY ?? "/var/lib/homepage-dashboard", "glances");
++const lastSystems = new Map();
++
++// Glances 5 wraps list endpoints in { data: [...] }
++function unwrapData(data) {
++  const json = asJson(data);
++  return json?.data ?? json;
++}
++
++function stateFile({ group, service, index }) {
++  return path.join(stateDir, `${encodeURIComponent([group, service, index ?? 0].join("-"))}.json`);
++}
++
++async function saveSystem(file, { hostname, linux_distro, os_version }) {
++  const content = JSON.stringify({ hostname, linux_distro, os_version });
++  if (lastSystems.get(file) === content) return;
++  lastSystems.set(file, content);
++  try {
++    await mkdir(stateDir, { recursive: true });
++    await writeFile(file, content);
++  } catch (e) {
++    logger.warn("Could not save %s: %s", file, e.message);
++  }
++}
++
++async function loadSystem(file) {
++  try {
++    return JSON.parse(lastSystems.get(file) ?? (await readFile(file, "utf8")));
++  } catch {
++    return null;
++  }
++}
++
++export default async function glancesProxyHandler(req, res) {
++  if (!req.query.endpoint?.endsWith("/system")) {
++    return credentialedProxyHandler(req, res, unwrapData);
++  }
++
++  const file = stateFile(req.query);
++  const lastSystem = await loadSystem(file);
++  const sendJson = res.json.bind(res);
++  res.json = (body) => sendJson(body?.error && lastSystem ? { ...body, lastSystem } : body);
++
++  return credentialedProxyHandler(req, res, (data) => {
++    const system = unwrapData(data);
++    if (system?.hostname) saveSystem(file, system);
++    return system;
++  });
++}
+diff -urN a/src/widgets/glances/widget.js b/src/widgets/glances/widget.js
+--- a/src/widgets/glances/widget.js	2026-12-31 10:45:45.023396790 +0100
++++ b/src/widgets/glances/widget.js	2026-12-31 10:45:45.064538895 +0100
+@@ -1,15 +1,8 @@
+-import { asJson } from "utils/proxy/api-helpers";
+-import credentialedProxyHandler from "utils/proxy/handlers/credentialed";
+-
+-// Glances 5 wraps list endpoints in { data: [...] }
+-function unwrapData(data) {
+-  const json = asJson(data);
+-  return json?.data ?? json;
+-}
++import glancesProxyHandler from "./proxy";
+ 
+ const widget = {
+   api: "{url}/api/{endpoint}",
+-  proxyHandler: (req, res) => credentialedProxyHandler(req, res, unwrapData),
++  proxyHandler: glancesProxyHandler,
+   allowedEndpoints: /^\d+\/(quicklook|diskio|cpu|fs|gpu|system|mem|network|processlist|sensors|containers)$/,
+ };
+ 

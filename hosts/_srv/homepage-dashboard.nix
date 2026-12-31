@@ -22,6 +22,7 @@ in {
     enable = true;
     environmentFiles = [config.sops.secrets."homepage-dashboard/env".path];
     package = pkgs.homepage-dashboard.overrideAttrs (attrs: {
+      patches = (attrs.patches or []) ++ [./patches/homepage-glances-offline.patch];
       postInstall = ''
         mkdir -p $out/share/homepage/public/images
         ln -s /etc/${background_image} $out/share/homepage/public/images/background.png
