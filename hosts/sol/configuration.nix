@@ -45,7 +45,6 @@ in {
     ../_srv/glances.nix  # for homepage-dashboard
     ../_srv/traefik  # local reverse proxy
     ../../modules # Internationalization configs
-    inputs.hardware.nixosModules.common-cpu-amd-zenpower
     inputs.hardware.nixosModules.common-gpu-amd
     inputs.hardware.nixosModules.common-pc-ssd
   ];
