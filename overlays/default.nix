@@ -62,12 +62,16 @@ in {
             doCheck = false;
             meta = oldAttrs.meta // {broken = false;};
           });
-          # Functional test regression_4680 emits the wrong messages on 3.13.
+          # Functional test regression_4680 emits the wrong messages on 3.13,
+          # invalid_all_format_valid_5 only on aarch64-linux.
           pylint =
             if pyPrev.pythonOlder "3.14"
             then
               pyPrev.pylint.overridePythonAttrs (oldAttrs: {
-                disabledTests = (oldAttrs.disabledTests or []) ++ ["regression_4680"];
+                disabledTests =
+                  (oldAttrs.disabledTests or [])
+                  ++ ["regression_4680"]
+                  ++ final.lib.optional (final.stdenv.hostPlatform.system == "aarch64-linux") "invalid_all_format_valid_5";
               })
             else pyPrev.pylint;
         })
