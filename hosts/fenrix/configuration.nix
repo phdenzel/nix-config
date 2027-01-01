@@ -164,6 +164,7 @@ in {
     libva-utils
     lm_sensors
     networkmanagerapplet
+    nvidia-sync
     pavucontrol
     podman-desktop
     rocmPackages.rocm-smi
