@@ -48,6 +48,7 @@
           "phinix.home" = "192.168.178.156";
           "ipmi.phinix.home" = "192.168.178.157";
           "sol.home" = "192.168.178.188";
+          "kvasir.home" = "192.168.178.96";
           "fenrix.home" = "192.168.178.138,192.168.178.140";
           "asahi.home" = "192.168.178.138,192.168.178.139";
           # Services
@@ -61,6 +62,7 @@
           "harmonia.home" = "192.168.178.42";  # 5000
           "opencloud.home" = "192.168.178.42";
           "immich.home" = "192.168.178.42";  # 2283
+          "dgx-dashboard.home" = "192.168.178.96";  # 11000
           "headscale.denzels.ch" = "192.168.178.64";
           "headplane.home" = "192.168.178.64";
           "homematic.home" = "192.168.178.41";

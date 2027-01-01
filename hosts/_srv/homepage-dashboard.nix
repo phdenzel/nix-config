@@ -136,6 +136,14 @@ in {
             };
           }
           {
+            "DGX Dashboard" = {
+              icon = "nvidia.png";
+              description = "GPU monitoring on kvasir";
+              href = mkProxyUrlHttps "dgx-dashboard";
+              siteMonitor = mkProxyUrlHttps "dgx-dashboard";
+            };
+          }
+          {
             Headplane = {
               icon = "headplane.png";
               description = "Headscale VPN admin";
@@ -354,6 +362,21 @@ in {
                 version = 5;
                 type = "glances";
                 url = mkProxyUrl "glances.sol";
+                metric = "info";
+                refreshInterval = 5000;
+              };
+            };
+          }
+          {
+            kvasir = {
+              description = "phdenzel's AI workstation";
+              icon = "glances.png";
+              href = mkProxyUrl "glances.kvasir";
+              siteMonitor = mkProxyUrl "glances.kvasir";
+              widget = {
+                version = 5;
+                type = "glances";
+                url = mkProxyUrl "glances.kvasir";
                 metric = "info";
                 refreshInterval = 5000;
               };

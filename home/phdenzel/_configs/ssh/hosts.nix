@@ -117,6 +117,15 @@
       ForwardAgent = true;
       AddKeysToAgent = "yes";
     };
+    "kvasir" = {
+      HostName = "kvasir.home";
+      User = "phdenzel";
+      Port = 22;
+      IdentityFile = "~/.ssh/id_ed25519";
+      Compression = false;
+      ForwardAgent = true;
+      AddKeysToAgent = "yes";
+    };
     "fenrix" = {
       HostName = "fenrix.home";
       User = "phdenzel";

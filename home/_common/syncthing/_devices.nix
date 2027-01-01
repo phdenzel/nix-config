@@ -6,6 +6,9 @@
     "sol" = {
       id = "IHZMUNS-BBDHWVH-SUC5JHK-ZRLAJZC-IACTHPO-UYCPCOW-GWA3TDM-KRL7LAB";
     };
+    "kvasir" = {
+      id = "OFUWE6Z-4GYHJI4-75S2BQG-NA65JHK-PGA3P5C-RCZMGIK-MFYNHTW-CJWX6AG";
+    };
     "fenrix" = {
       id = "LAX3AZA-OADG4U7-SP3FWXD-YYBIKKS-DHNY3IF-6FIXGYU-VY6W2BI-O773RQD";
     };
@@ -21,6 +24,7 @@
       "phinix"
       "fenrix"
       "sol"
+      "kvasir"
       "ygdrasil"
       "asahi"
     ];

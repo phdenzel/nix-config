@@ -81,6 +81,17 @@
         timeout = "3s";
       };
     }
+    {
+      hostname = "glances.kvasir";
+      service = "glances-kvasir";
+      ip = "192.168.178.96";
+      port = 80;
+      healthCheck = {
+        path = "/api/3/all";
+        interval = "10s";
+        timeout = "3s";
+      };
+    }
   ];
   mkRouter = attrs: {
     rule = "Host(`${attrs.hostname}.home`)";
