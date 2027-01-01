@@ -15,6 +15,7 @@ not, inspect the ~justfile~ and run the underlying commands directly.
 | ~sol~      | AMD AI NUC                           | x86_64-linux   |
 | ~fenrix~   | HP ZBook Ultra G1a laptop            | x86_64-linux   |
 | ~asahi~    | macOS laptop (nix-darwin)            | aarch64-darwin |
+| ~kvasir~   | ThinkStation PGX AI workstation      | aarch64-linux  |
 | ~ygdrasil~ | NAS and self-hosted services         | x86_64-linux   |
 | ~heimdall~ | Raspberry Pi (DNS, proxy, headscale) | aarch64-linux  |
 

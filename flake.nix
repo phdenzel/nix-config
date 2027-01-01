@@ -9,6 +9,7 @@
       #durathror: kubernetes cluster node
       #dvalar:    kubernetes cluster node
       #duneyr:    kubernetes cluster node
+      #kvasir:    ThinkStation PGX AI workstation
       #heimdall:  raspberry pi
       #munin:     raspberry pi
       #hugin:     raspberry pi
@@ -201,6 +202,7 @@
 
     images = {
       iso = self.nixosConfigurations.iso.config.system.build.isoImage;
+      iso-gb10 = self.nixosConfigurations.iso-gb10.config.system.build.isoImage;
       rpi = self.nixosConfigurations.rpi.config.system.build.sdImage;
     };
 
@@ -209,6 +211,10 @@
       // (nixosMachineWithHM {name = "sol";})
       // (nixosMachineWithHM {name = "fenrix";})
       // (nixosMachineWithHM {name = "ygdrasil";})
+      // (nixosMachineWithHM {
+        name = "kvasir";
+        system = "aarch64-linux";
+      })
       // (nixosMachine {
         name = "heimdall";
         system = "aarch64-linux";
@@ -217,7 +223,11 @@
         name = "rpi";
         system = "aarch64-linux";
       })
-      // (nixosMachine {name = "iso";});
+      // (nixosMachine {name = "iso";})
+      // (nixosMachine {
+        name = "iso-gb10";
+        system = "aarch64-linux";
+      });
 
     darwinConfigurations =
       darwinMachineConf {name = "asahi";};
@@ -226,6 +236,10 @@
       (hmMachineConf {name = "phinix";})
       // (hmMachineConf {name = "sol";})
       // (hmMachineConf {name = "fenrix";})
-      // (hmMachineConf {name = "ygdrasil";});
+      // (hmMachineConf {name = "ygdrasil";})
+      // (hmMachineConf {
+        name = "kvasir";
+        system = "aarch64-linux";
+      });
   };
 }
