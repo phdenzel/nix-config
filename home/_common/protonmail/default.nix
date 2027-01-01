@@ -8,7 +8,7 @@
   ];
 
   home.packages =
-    [
+    lib.optionals (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.proton-pass) [
       pkgs.proton-pass
     ]
     # proton-vpn and the bridge GUI have no Darwin build; only install on Linux.
