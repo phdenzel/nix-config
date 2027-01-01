@@ -98,6 +98,20 @@ host-age-key HOST KEYFILE="/etc/ssh/ssh_host_ed25519_key.pub":
 update-secrets:
     [ -f "${HOME}/.config/sops/age/keys.txt" ] && sops updatekeys hosts/secrets.yaml && sops updatekeys home/phdenzel/secrets.yaml  || echo "Install authorized AGE keys and run `just update-secrets` again."
 
+# Pin another NV-Kernels tag for the GB10 and regenerate its kernel config
+update-gb10-kernel TAG:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	dir=pkgs/linux-nvidia-gb10
+	prefetched=$(nix flake prefetch --json "github:NVIDIA/NV-Kernels/{{TAG}}")
+	src=$(jq -r .storePath <<<"$prefetched")
+	version=$(awk -F' = ' '/^VERSION/{v=$2} /^PATCHLEVEL/{p=$2} /^SUBLEVEL/{s=$2} END{print v"."p"."s}' "$src/Makefile")
+	jq -n --arg tag "{{TAG}}" --arg version "$version" --arg hash "$(jq -r .hash <<<"$prefetched")" \
+		'{tag: $tag, version: $version, hash: $hash}' > "$dir/source.json"
+	config=$(nix build --no-link --print-out-paths .#packages.aarch64-linux.linux-nvidia-gb10.generatedConfig)
+	install -m 644 "$config" "$dir/config"
+	git diff --stat -- "$dir"
+
 # Dump pizauth
 spiz:
 	pizauth dump | age --encrypt --output pizauth.age -r age10eyh3zd3kusensxuy6j0g82x3qdjguju9r7ryk35zyl67j8w9gxqgx0aqp
