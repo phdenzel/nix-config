@@ -1,5 +1,11 @@
-{config, ...}: let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
   phdArkLogo = "${config.xdg.configHome}/fastfetch/logo.png";
+  nvidia = config.gpuVendor == "nvidia";
 in {
   home.file."${phdArkLogo}" = {
     source = ../../../assets/logos/phd-ark-256.png;
@@ -7,6 +13,14 @@ in {
   
   programs.fastfetch = {
     enable = true;
+    package = lib.mkIf nvidia (pkgs.symlinkJoin {
+      inherit (pkgs.fastfetch) name;
+      paths = [pkgs.fastfetch];
+      nativeBuildInputs = [pkgs.makeWrapper];
+      postBuild = ''
+        wrapProgram $out/bin/fastfetch --suffix LD_LIBRARY_PATH : /run/opengl-driver/lib
+      '';
+    });
     settings = {
       logo = {
         "type" = "auto";
@@ -32,10 +46,11 @@ in {
           "type" = "cpu";
           "format" = "{name}";
         }
-        {
-          "type" = "gpu";
-          "format" = "{name} {shared-total}";
-        }
+        ({
+            "type" = "gpu";
+            "format" = "{name} {shared-total}";
+          }
+          // lib.optionalAttrs nvidia {"driverSpecific" = true;})
         "memory"
         "swap"
         {
