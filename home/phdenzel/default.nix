@@ -35,6 +35,7 @@
       # ../_common/gh
       ../_common/ghostty
       ../_common/git
+      ../_common/gpu
       ../_common/herdr
       ../_common/ollama-models
       ../_common/opencode

@@ -10,6 +10,7 @@
   ];
   programs.gpg.settings.default-key = lib.mkDefault "629FC7317EFB4935";
   herdr-desktop.enable = false;
+  gpuVendor = "amd";
   syncthingCredentials = {
     enable = true;
     host = "ygdrasil";

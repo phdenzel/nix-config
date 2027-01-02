@@ -11,6 +11,7 @@
     ../_common/tailscale
   ];
   programs.gpg.settings.default-key = lib.mkDefault "629FC7317EFB4935";
+  gpuVendor = "amd";
   syncthingCredentials = {
     enable = true;
     host = "fenrix";

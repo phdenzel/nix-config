@@ -4,6 +4,7 @@
     ./_configs/gpg/gpg.nix
     ./_configs/gpg/agent.nix
   ];
+  gpuVendor = "amd";
   syncthingCredentials = {
     enable = true;
     host = "sol";

@@ -2,6 +2,7 @@
   imports = [
     ./_configs/gpg
   ];
+  gpuVendor = "amd";
   syncthingCredentials = {
     enable = true;
     host = "phinix";
