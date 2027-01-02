@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 with lib; let
@@ -45,8 +46,17 @@ in {
     prune.keep = mkDefault {monthly = 12;};
   };
 
-  systemd.services.borgbackup-job-ygdrasil.serviceConfig = {
-    Restart = "on-failure";
-    RestartSec = "1h";
+  systemd.services.borgbackup-job-ygdrasil = {
+    after = [
+      "suspend.target"
+      "hibernate.target"
+      "hybrid-sleep.target"
+      "suspend-then-hibernate.target"
+    ];
+    serviceConfig = {
+      ExecStartPre = "${pkgs.networkmanager}/bin/nm-online -q -t 60";
+      Restart = "on-failure";
+      RestartSec = "1h";
+    };
   };
 }
