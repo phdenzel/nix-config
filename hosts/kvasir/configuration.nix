@@ -13,6 +13,8 @@ in {
     ../_common/sddm.nix # display manager
     ../_common/hyprland.nix # window manager
     ../_common/fonts.nix # font packages
+    ../_common/cuda.nix # NVIDIA CUDA toolkit
+    ../_common/ollama.nix # local LLM services
     ../_common/security.nix # security configs
     ../_common/openssh.nix # openSSH configs
     ../_common/crypt-utils.nix # cryptographic tool collection
@@ -32,9 +34,11 @@ in {
   # GB10 hardware
   hardware.gb10 = {
     enable = true;
-    cuda.enable = false;
+    cuda.enable = true;
   };
   services.dgx-dashboard.enable = true;
+
+  services.ollama.package = pkgs.ollama-cuda;
 
   boot = {
     loader.efi.canTouchEfiVariables = true;

@@ -10,7 +10,7 @@ in {
   options.hardware.gb10 = {
     enable = lib.mkEnableOption "kernel and tuning for NVIDIA GB10 systems";
     driver.enable = lib.mkEnableOption "the NVIDIA GPU driver" // {default = true;};
-    cuda.enable = lib.mkEnableOption "CUDA support in nixpkgs, built for the GB10 GPU only";
+    cuda.enable = lib.mkEnableOption "building CUDA packages for the GB10 GPU only";
     gpuClockLimit = lib.mkOption {
       description = "Maximum GPU clock in MHz. Lower it if the machine switches off under sustained load.";
       type = lib.types.nullOr lib.types.ints.positive;
@@ -67,10 +67,7 @@ in {
     })
 
     (lib.mkIf cfg.cuda.enable {
-      nixpkgs.config = {
-        cudaSupport = true;
-        cudaCapabilities = ["12.0" "12.1"];
-      };
+      nixpkgs.config.cudaCapabilities = ["12.0" "12.1"];
     })
 
     (lib.mkIf (cfg.driver.enable && cfg.gpuClockLimit != null) {
